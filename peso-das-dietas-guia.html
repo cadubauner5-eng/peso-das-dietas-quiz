@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Estudo · O Peso das Dietas — Sophie Deram</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Spline+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --paper:#fbf6ec;
+  --paper-2:#f4ecdc;
+  --ink:#2a2118;
+  --ink-soft:#5b5043;
+  --terra:#c2491d;
+  --terra-deep:#9b3413;
+  --olive:#3f5a2f;
+  --olive-deep:#2c3f20;
+  --gold:#d9a441;
+  --line:#d9ccb2;
+  --shadow:rgba(60,40,20,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Spline Sans',sans-serif;
+  line-height:1.62;
+  font-size:17px;
+  background-image:radial-gradient(circle at 12% 8%,rgba(217,164,65,.07),transparent 40%),radial-gradient(circle at 88% 92%,rgba(63,90,47,.06),transparent 45%);
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 90px}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:64px 22px 52px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--olive-deep),var(--olive) 60%,#4a6638);
+  color:var(--paper);
+}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(217,164,65,.18),transparent 35%),radial-gradient(circle at 80% 70%,rgba(194,73,29,.22),transparent 40%);pointer-events:none}
+.hero .kicker{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600;position:relative}
+.hero h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.02;margin:14px auto 6px;max-width:14ch;position:relative}
+.hero .sub{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(1rem,2.4vw,1.35rem);opacity:.92;position:relative;max-width:42ch;margin:0 auto}
+.hero .meta{margin-top:26px;display:inline-flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;position:relative}
+.hero .meta span{font-size:.8rem;background:rgba(251,246,236,.12);border:1px solid rgba(251,246,236,.25);padding:6px 13px;border-radius:30px;letter-spacing:.02em}
+
+/* ---------- NAV ---------- */
+nav.toc{
+  background:var(--paper-2);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(6px);
+}
+nav.toc ul{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2px;list-style:none;padding:8px 14px}
+nav.toc a{font-size:.74rem;text-decoration:none;color:var(--ink-soft);padding:6px 11px;border-radius:20px;font-weight:600;letter-spacing:.02em;transition:.15s;white-space:nowrap}
+nav.toc a:hover{background:var(--olive);color:var(--paper)}
+
+/* ---------- SECTIONS ---------- */
+section{margin-top:58px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:26px}
+.sec-num{font-family:'Fraunces',serif;font-weight:900;font-size:1.5rem;color:var(--terra);line-height:1}
+.sec-head h2{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.05;color:var(--ink)}
+h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.32rem;color:var(--olive-deep);margin:30px 0 10px}
+h4{font-family:'Spline Sans',sans-serif;font-weight:700;font-size:1.02rem;color:var(--terra-deep);margin:18px 0 6px;letter-spacing:.01em}
+p{margin:10px 0}
+.lead{font-size:1.08rem;color:var(--ink-soft)}
+strong{color:var(--terra-deep);font-weight:700}
+em{color:var(--olive-deep)}
+
+ul.dash{list-style:none;margin:10px 0}
+ul.dash li{padding-left:22px;position:relative;margin:7px 0}
+ul.dash li::before{content:"";position:absolute;left:2px;top:12px;width:10px;height:2px;background:var(--terra)}
+
+/* ---------- CALLOUT / TESE ---------- */
+.tese{
+  background:linear-gradient(135deg,var(--terra),var(--terra-deep));color:var(--paper);
+  border-radius:18px;padding:30px 30px;margin:8px 0 4px;box-shadow:0 14px 30px var(--shadow);position:relative;overflow:hidden;
+}
+.tese::before{content:"“";position:absolute;font-family:'Fraunces',serif;font-size:9rem;top:-26px;right:6px;opacity:.13;line-height:1}
+.tese p{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:500;line-height:1.4;position:relative}
+
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.rule{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;box-shadow:0 5px 14px var(--shadow)}
+.rule .n{font-family:'Fraunces',serif;font-weight:900;font-size:2.4rem;color:var(--gold);line-height:1}
+.rule .t{font-weight:700;font-size:1.12rem;margin-top:6px;color:var(--olive-deep)}
+.rule .d{font-size:.84rem;color:var(--ink-soft);margin-top:5px}
+
+/* ---------- MIND MAP ---------- */
+.map-wrap{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:14px;overflow-x:auto;box-shadow:0 6px 18px var(--shadow)}
+.map-wrap svg{display:block;min-width:680px;width:100%;height:auto}
+
+/* ---------- CARDS ---------- */
+.cardgrid{display:grid;gap:16px}
+.card{background:var(--paper-2);border:1px solid var(--line);border-left:5px solid var(--olive);border-radius:0 14px 14px 0;padding:18px 20px;box-shadow:0 4px 12px var(--shadow)}
+.card.terra{border-left-color:var(--terra)}
+.card.gold{border-left-color:var(--gold)}
+.card h4{margin-top:0}
+.card .tag{display:inline-block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--paper);background:var(--olive);padding:3px 9px;border-radius:20px;margin-bottom:8px}
+.card.terra .tag{background:var(--terra)}
+
+/* ---------- SECRET CARDS ---------- */
+.secret{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 5px 14px var(--shadow);position:relative;overflow:hidden}
+.secret .badge{position:absolute;top:-12px;right:-12px;width:78px;height:78px;background:radial-gradient(circle,var(--gold),#c08a2c);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:900;font-size:2rem;color:#fff;box-shadow:0 4px 10px var(--shadow)}
+.secret h3{margin:0 56px 4px 0;color:var(--terra-deep);font-weight:900}
+.secret .pills{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.secret .pills span{font-size:.78rem;background:var(--olive);color:var(--paper);padding:5px 11px;border-radius:30px;font-weight:500}
+
+/* ---------- MYTH TABLE ---------- */
+.myth{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0;box-shadow:0 4px 12px var(--shadow)}
+.myth>div{padding:14px 16px}
+.myth .m{background:#f0e2d4;border-right:1px solid var(--line)}
+.myth .v{background:var(--paper-2)}
+.myth .lbl{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.myth .m .lbl{color:var(--terra)}
+.myth .v .lbl{color:var(--olive-deep)}
+.myth .num{font-family:'Fraunces',serif;font-weight:900;color:var(--terra);margin-right:6px}
+
+/* ---------- HUNGER ---------- */
+.hunger{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.hbox{border-radius:14px;padding:18px;color:var(--paper);box-shadow:0 5px 14px var(--shadow)}
+.hbox h4{color:#fff;margin-top:0;font-size:1.1rem}
+.hbox p{font-size:.9rem;margin:4px 0 0}
+.hbox.f{background:linear-gradient(140deg,#3f5a2f,#2c3f20)}
+.hbox.s{background:linear-gradient(140deg,#5a7a8c,#3d5663)}
+.hbox.e{background:linear-gradient(140deg,#a86a2e,#7d4a18)}
+.hbox.em{background:linear-gradient(140deg,#b13a1e,#7d2410)}
+
+/* ---------- GLOSSARY ---------- */
+.gloss dt{font-family:'Fraunces',serif;font-weight:600;font-size:1.08rem;color:var(--terra-deep);margin-top:16px}
+.gloss dd{margin:2px 0 0;color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- QUOTES ---------- */
+.quotes{display:grid;gap:14px}
+.quote{font-family:'Fraunces',serif;font-style:italic;font-size:1.12rem;line-height:1.4;background:var(--paper-2);border-left:4px solid var(--gold);padding:16px 20px;border-radius:0 12px 12px 0;color:var(--olive-deep)}
+
+/* ---------- FLASHCARDS ---------- */
+.fc-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.fc-controls .count{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+.flashcard{
+  background:linear-gradient(150deg,var(--olive-deep),var(--olive));color:var(--paper);
+  border-radius:18px;padding:34px 28px;min-height:200px;display:flex;flex-direction:column;justify-content:center;
+  cursor:pointer;box-shadow:0 12px 28px var(--shadow);position:relative;user-select:none;transition:transform .12s
+}
+.flashcard:active{transform:scale(.992)}
+.flashcard .side{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+.flashcard .q{font-family:'Fraunces',serif;font-size:1.32rem;font-weight:600;line-height:1.3}
+.flashcard .a{font-size:1.02rem;line-height:1.5}
+.flashcard .hint{position:absolute;bottom:14px;right:20px;font-size:.72rem;opacity:.6}
+.btn{font-family:'Spline Sans',sans-serif;font-weight:700;font-size:.9rem;border:none;border-radius:30px;padding:11px 22px;cursor:pointer;transition:.15s;background:var(--terra);color:#fff}
+.btn:hover{background:var(--terra-deep)}
+.btn.ghost{background:transparent;color:var(--terra-deep);border:2px solid var(--terra)}
+.btn.ghost:hover{background:var(--terra);color:#fff}
+.fc-nav{display:flex;gap:10px;justify-content:center;margin-top:16px}
+
+/* ---------- exam tips ---------- */
+.exam{background:linear-gradient(135deg,#2c3f20,#3f5a2f);color:var(--paper);border-radius:18px;padding:26px 28px;box-shadow:0 10px 24px var(--shadow)}
+.exam h3{color:var(--gold);margin-top:0}
+.exam ul{list-style:none}
+.exam li{padding-left:26px;position:relative;margin:9px 0}
+.exam li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:900}
+
+footer{margin-top:70px;text-align:center;color:var(--ink-soft);font-size:.82rem;border-top:1px solid var(--line);padding-top:24px}
+
+@media(max-width:680px){
+  body{font-size:16px}
+  .rules{grid-template-columns:1fr}
+  .myth{grid-template-columns:1fr}
+  .myth .m{border-right:none;border-bottom:1px solid var(--line)}
+  .hunger{grid-template-columns:1fr}
+}
+@media print{
+  nav.toc,.flashcard,.fc-controls,.fc-nav{display:none}
+  body{background:#fff;font-size:12px}
+  .hero{background:#2c3f20!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{break-inside:avoid;margin-top:30px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">Guia de Estudo · Nutrição Comportamental</div>
+  <h1>O Peso das Dietas</h1>
+  <p class="sub">Emagreça de forma sustentável dizendo não às dietas — Sophie Deram</p>
+  <div class="meta">
+    <span>📘 Resumo completo</span>
+    <span>🧠 Mapa mental</span>
+    <span>🃏 Flashcards de revisão</span>
+    <span>⚠️ 11 mitos · 7 segredos</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#tese">Tese central</a></li>
+    <li><a href="#mapa">Mapa mental</a></li>
+    <li><a href="#parte1">Parte 1</a></li>
+    <li><a href="#mitos">11 Mitos</a></li>
+    <li><a href="#segredos">7 Segredos</a></li>
+    <li><a href="#fome">Tipos de fome</a></li>
+    <li><a href="#consciente">Comer consciente</a></li>
+    <li><a href="#gloss">Glossário</a></li>
+    <li><a href="#citacoes">Citações</a></li>
+    <li><a href="#flash">Flashcards</a></li>
+    <li><a href="#prova">Dicas de prova</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<!-- ========== TESE ========== -->
+<section id="tese">
+  <div class="sec-head"><span class="sec-num">01</span><h2>A tese central do livro</h2></div>
+  <p class="lead">Sophie Deram é <strong>nutricionista, engenheira agrônoma e pesquisadora</strong> (doutorado em endocrinologia na USP; coordena a genética do AMBULIM — programa de transtornos alimentares do HC-FMUSP). Sua mensagem central é uma <strong>crítica frontal às dietas restritivas</strong> e à mentalidade que reduz o corpo a um cálculo de calorias.</p>
+
+  <div class="tese">
+    <p>Dietas restritivas “funcionam” no curto prazo, mas <strong style="color:#ffe0b0">90% a 95% das pessoas recuperam o peso ou ganham mais</strong>. O problema não é falta de força de vontade — é o cérebro, que percebe a perda de peso como perigo e reage protegendo o corpo. <em style="color:#ffe0b0">Dieta não é solução: é problema.</em></p>
+  </div>
+
+  <h3>As 3 regras fundamentais</h3>
+  <p>Depois de anos de estudo, Deram resume tudo o que aprendeu em três regras válidas para todos:</p>
+  <div class="rules">
+    <div class="rule"><div class="n">1</div><div class="t">Diga não às dietas</div><div class="d">Restrição assusta e estressa cérebro e corpo</div></div>
+    <div class="rule"><div class="n">2</div><div class="t">Coma comida de verdade</div><div class="d">Alimentos in natura > ultraprocessados</div></div>
+    <div class="rule"><div class="n">3</div><div class="t">Cozinhe!</div><div class="d">A melhor proteção contra obesidade e diabetes tipo 2</div></div>
+  </div>
+  <p style="font-size:.92rem;color:var(--ink-soft)"><strong>Atenção:</strong> simples não é sinônimo de fácil. O foco deve ser sempre <strong>saúde e bem-estar</strong>, não o peso. O peso é <em>consequência</em> do estado de saúde — não a causa. A frase-resumo da autora: <em>“nutrição com ciência e consciência”.</em></p>
+</section>
+
+<!-- ========== MAPA MENTAL ========== -->
+<section id="mapa">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Mapa mental</h2></div>
+  <p class="lead">Visão geral das conexões entre os grandes temas. Use para revisar a lógica do livro de uma só vez.</p>
+  <div class="map-wrap">
+    <svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" font-family="Spline Sans, sans-serif">
+      <!-- connectors -->
+      <g stroke="#c2491d" stroke-width="2.5" fill="none" opacity="0.55">
+        <path d="M380,90 C250,120 180,140 150,180"/>
+        <path d="M380,90 C290,150 250,200 220,250"/>
+        <path d="M380,90 C380,150 380,180 380,210"/>
+        <path d="M380,90 C470,150 510,200 540,250"/>
+        <path d="M380,90 C510,120 580,140 610,180"/>
+      </g>
+      <g stroke="#3f5a2f" stroke-width="2" fill="none" opacity="0.5">
+        <path d="M380,250 C300,300 250,330 210,360"/>
+        <path d="M380,250 C380,310 380,340 380,370"/>
+        <path d="M380,250 C460,300 510,330 550,360"/>
+        <path d="M210,420 C260,460 300,475 360,490"/>
+        <path d="M380,430 C380,460 380,475 380,490"/>
+        <path d="M550,420 C500,460 460,475 400,490"/>
+      </g>
+
+      <!-- center -->
+      <g>
+        <ellipse cx="380" cy="60" rx="150" ry="42" fill="#9b3413"/>
+        <text x="380" y="54" text-anchor="middle" fill="#fbf6ec" font-weight="700" font-size="17">O PESO DAS DIETAS</text>
+        <text x="380" y="74" text-anchor="middle" fill="#ffe0b0" font-size="11">Diga não · Comida real · Cozinhe</text>
+      </g>
+
+      <!-- ring 1 -->
+      <g font-size="12" fill="#fbf6ec" font-weight="600">
+        <rect x="60" y="160" width="180" height="44" rx="10" fill="#c2491d"/>
+        <text x="150" y="178" text-anchor="middle">Terrorismo nutricional</text>
+        <text x="150" y="194" text-anchor="middle" font-size="10" fill="#ffe0b0" font-weight="400">nutricionismo · vilões da vez</text>
+
+        <rect x="150" y="240" width="140" height="44" rx="10" fill="#c2491d"/>
+        <text x="220" y="258" text-anchor="middle">Nutrigenômica</text>
+        <text x="220" y="274" text-anchor="middle" font-size="10" fill="#ffe0b0" font-weight="400">alimento = informação</text>
+
+        <rect x="310" y="210" width="140" height="44" rx="10" fill="#c2491d"/>
+        <text x="380" y="228" text-anchor="middle">Cérebro manda</text>
+        <text x="380" y="244" text-anchor="middle" font-size="10" fill="#ffe0b0" font-weight="400">não o estômago</text>
+
+        <rect x="470" y="240" width="150" height="44" rx="10" fill="#c2491d"/>
+        <text x="545" y="258" text-anchor="middle">Ditadura da magreza</text>
+        <text x="545" y="274" text-anchor="middle" font-size="10" fill="#ffe0b0" font-weight="400">insatisfação corporal</text>
+
+        <rect x="530" y="160" width="170" height="44" rx="10" fill="#c2491d"/>
+        <text x="615" y="178" text-anchor="middle">Doenças da nutrição</text>
+        <text x="615" y="194" text-anchor="middle" font-size="10" fill="#ffe0b0" font-weight="400">obesidade · TA · dietas</text>
+      </g>
+
+      <!-- ring 2 (solutions) -->
+      <g font-size="12" fill="#fbf6ec" font-weight="600">
+        <rect x="120" y="350" width="170" height="42" rx="10" fill="#3f5a2f"/>
+        <text x="205" y="368" text-anchor="middle">Faça as pazes</text>
+        <text x="205" y="383" text-anchor="middle" font-size="10" fill="#dfe9d2" font-weight="400">com o corpo e a comida</text>
+
+        <rect x="300" y="360" width="160" height="42" rx="10" fill="#3f5a2f"/>
+        <text x="380" y="378" text-anchor="middle">Respeite a fome</text>
+        <text x="380" y="393" text-anchor="middle" font-size="10" fill="#dfe9d2" font-weight="400">e a saciedade</text>
+
+        <rect x="470" y="350" width="170" height="42" rx="10" fill="#3f5a2f"/>
+        <text x="555" y="368" text-anchor="middle">Comer consciente</text>
+        <text x="555" y="383" text-anchor="middle" font-size="10" fill="#dfe9d2" font-weight="400">mindful eating</text>
+      </g>
+
+      <!-- bottom result -->
+      <g>
+        <ellipse cx="380" cy="510" rx="160" ry="40" fill="#d9a441"/>
+        <text x="380" y="505" text-anchor="middle" fill="#3a2a10" font-weight="700" font-size="15">PESO SAUDÁVEL E SUSTENTÁVEL</text>
+        <text x="380" y="524" text-anchor="middle" fill="#5a4416" font-size="11">+ prazer, autoestima e qualidade de vida</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ========== PARTE 1 ========== -->
+<section id="parte1">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Parte 1 — Não sabemos mais o que comer</h2></div>
+  <p class="lead">O diagnóstico. Por que comer virou fonte de angústia e por que a ciência da nutrição errou.</p>
+
+  <div class="cardgrid">
+    <div class="card terra">
+      <span class="tag">Capítulo 1</span>
+      <h4>Vivemos hoje um terrorismo nutricional</h4>
+      <ul class="dash">
+        <li><strong>Nutricionismo</strong> (termo de Gyorgy Scrinis): olhar reducionista que enxerga só nutrientes isolados — bons ou ruins — em vez de comida. Existem sempre "vilões" (glúten, açúcar, gordura, lactose) e "superalimentos" (açaí, chia, óleo de coco) que mudam com a moda.</li>
+        <li>"Nunca se falou tanto de nutrição e dietas, e nunca a população ganhou tanto peso" — o <strong>paradoxo central</strong>.</li>
+        <li><strong>Nutrigenômica:</strong> ciência que estuda como o alimento interage com a genética. "Os genes carregam a arma e o meio ambiente puxa o gatilho." <strong>Alimentos são informações, não só calorias.</strong> A alimentação é o principal fator ambiental na expressão dos genes (Prof. José Ordovas, Tufts).</li>
+        <li><strong>Neurociência:</strong> o cérebro é o maestro do corpo. Tem a parte <em>cortical</em> (racional) e a parte <em>"animal"/primitiva</em> (instintiva), que controla &gt;80% dos atos e cuida da sobrevivência. O açúcar e a gordura ativam o mesmo receptor de recompensa da cocaína.</li>
+        <li><strong>Erro histórico da gordura:</strong> Ancel Keys (anos 1950) selecionou só 7 dos 22 países estudados para "provar" que gordura causa doença cardíaca. Estudos recentes (BMJ 2013, Annals 2014, PURE/Lancet 2017) reabilitaram a gordura. A indústria do açúcar financiou pesquisadores para culpar a gordura (documentário <em>Sugar Coated / Doce Mentira</em>).</li>
+        <li>A nutrição <strong>não é ciência exata — é biologia, não física</strong> (Michael Pollan; Gary Taubes, <em>Por que engordamos</em>).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">Capítulo 2</span>
+      <h4>Descomplicando a nutrição</h4>
+      <p><strong>Três grupos alimentares</strong> (pense pela qualidade, não pela pirâmide):</p>
+      <ul class="dash">
+        <li><strong>Energéticos:</strong> carboidratos e gorduras (arroz, pães, batata, óleos, manteiga).</li>
+        <li><strong>Construtores:</strong> proteínas (ovos, carnes, leite/derivados, leguminosas).</li>
+        <li><strong>Reguladores:</strong> vitaminas e minerais (frutas, verduras, legumes).</li>
+      </ul>
+      <p><strong>Classificação NOVA</strong> (Carlos A. Monteiro, USP — Guia Alimentar 2014 / NOVA 2016), por grau de processamento:</p>
+      <ul class="dash">
+        <li><strong>Grupo 1:</strong> in natura / minimamente processados.</li>
+        <li><strong>Grupo 2:</strong> ingredientes culinários (óleo, açúcar, sal, manteiga).</li>
+        <li><strong>Grupo 3:</strong> processados (queijos, pães, enlatados).</li>
+        <li><strong>Grupo 4:</strong> ultraprocessados (refrigerante, salsicha, biscoito) — associados a maior ganho de peso <em>independentemente das calorias</em>.</li>
+      </ul>
+      <p style="font-size:.9rem;color:var(--ink-soft)"><strong>Cuidado com o oposto:</strong> demonizar industrializados também é terrorismo e pode levar à <strong>ortorexia</strong> (obsessão por comer saudável). Açúcar e gordura têm efeito viciante (adaptação), mas <em>são alimentos, não drogas</em>. A reeducação do paladar leva ~3 semanas.</p>
+    </div>
+
+    <div class="card gold">
+      <span class="tag">Capítulo 3</span>
+      <h4>Comer deveria ser um prazer. Por que esquecemos isso?</h4>
+      <ul class="dash">
+        <li>"Todo mundo tem direito ao prazer de comer" (diretriz francesa). A gastronomia francesa é <strong>patrimônio da humanidade (Unesco)</strong>.</li>
+        <li>O <strong>comportamento é tão importante quanto os nutrientes</strong>. Comer com culpa é diferente de comer com prazer — o estresse no momento da refeição influencia digestão e metabolismo.</li>
+        <li>Estudo EUA × França: o mesmo "bolo de chocolate" gera respostas opostas — americanas pensam "engordar/culpa", francesas pensam "festa/prazer". Saber <em>mais</em> de nutrição não significou <em>menos</em> obesidade (paradoxo francês).</li>
+        <li><strong>Crianças que jantam em família</strong> têm menor risco de obesidade, comem mais frutas/legumes, melhor desempenho escolar e menor risco de drogas.</li>
+        <li><strong>Você é o dono da sua fome — não terceirize</strong>, nem mesmo para um profissional de saúde.</li>
+      </ul>
+    </div>
+
+    <div class="card terra">
+      <span class="tag">Capítulo 4</span>
+      <h4>A ditadura da magreza e as doenças da nutrição</h4>
+      <ul class="dash">
+        <li><strong>Ditadura da beleza/magreza:</strong> padrões inatingíveis (modelos, Photoshop) geram insatisfação corporal — mulheres ficam menos satisfeitas após poucos minutos vendo revista de moda.</li>
+        <li><strong>Comer transtornado</strong> (≠ transtorno alimentar): restrição constante, culpa, alternância exagero ↔ controle. A maioria da população já tem um pouco disso.</li>
+        <li><strong>Obesidade:</strong> evitável (OMS), mas difícil de tratar; não há tratamento ideal. Há 40 anos 1 em 3 crianças tinha desnutrição; hoje 1 em 3 tem sobrepeso/obesidade. Ganho de peso ≠ fraqueza.</li>
+        <li><strong>Transtorno alimentar:</strong> doença mental complexa; já atinge homens, crianças e idosos. Quase todos os TA tratados na USP <strong>começaram com uma dieta restritiva</strong>. Dieta restritiva pode aumentar em <strong>18×</strong> o risco de TA.</li>
+        <li><strong>Dietas restritivas</strong> = controlam quantidade (calorias) ou qualidade (cortam grupos). Estudo com gêmeos: quem fez mais dieta era mais gordo. "Fazer dieta engorda?" (Kirsi Pietiläinen). 49% têm compulsão pós-dieta; 2/3 recuperam mais peso do que perderam.</li>
+        <li><strong>Comer bem (definição de Ellyn Satter):</strong> comer quando se tem fome até a saciedade, escolhendo por prazer, de forma flexível e variada.</li>
+        <li><strong>Efeito Sophie:</strong> ao se autorizar a comer sem culpa ("posso comer o que quiser"), a pessoa se tranquiliza, presta atenção à saciedade e naturalmente come menos — e o peso se regula.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MITOS ========== -->
+<section id="mitos">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Os 11 mitos da alimentação saudável</h2></div>
+  <p class="lead">Seção campeã de prova. Para cada mito (esquerda), a verdade segundo a ciência (direita).</p>
+
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">1.</span>Para perder peso, basta fechar a boca e malhar.</div><div class="v"><div class="lbl">Verdade</div>O corpo reage às leis da <strong>biologia, não da física</strong>. Estresse → adaptação/resistência → risco de engordar.</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">2.</span>O estômago e o metabolismo controlam o peso.</div><div class="v"><div class="lbl">Verdade</div>Quem controla o peso é o <strong>cérebro</strong>.</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">3.</span>Fazer dieta emagrece.</div><div class="v"><div class="lbl">Verdade</div>Só a curto prazo. A longo prazo aumenta o apetite e desacelera o metabolismo → <strong>efeito sanfona</strong>.</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">4.</span>Contar calorias ajuda a emagrecer.</div><div class="v"><div class="lbl">Verdade</div>Tira o prazer e ignora a qualidade. 150 kcal de refrigerante ≠ 150 kcal de legumes — <strong>alimento é informação</strong>.</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">5.</span>Perder peso é questão de controle.</div><div class="v"><div class="lbl">Verdade</div>O controle é temporário; o cérebro "animal" sempre ganha. Restrição pode disparar compulsões.</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">6.</span>Deve-se evitar gordura a qualquer custo.</div><div class="v"><div class="lbl">Verdade</div>A gordura que comemos não vira gordura no corpo. É essencial (cérebro, hormônios, colesterol, saciedade).</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">7.</span>Deve-se comer só alimentos light/diet.</div><div class="v"><div class="lbl">Verdade</div>Ao tirar gordura, a indústria adiciona açúcar/farinhas. Enganam o cérebro e dão pouca satisfação.</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">8.</span>Ser magro ou gordo é questão de genética.</div><div class="v"><div class="lbl">Verdade</div><strong>O DNA não é destino</strong> (epigenética). O hábito modula a expressão dos genes.</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">9.</span>Comer de 3 em 3 horas emagrece.</div><div class="v"><div class="lbl">Verdade</div>O corpo não é máquina. Comer sem fome só porque deu a hora pode engordar e desconecta você da fome física.</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">10.</span>Comer carboidrato à noite engorda.</div><div class="v"><div class="lbl">Verdade</div>Carboidrato é o <strong>combustível do corpo</strong>; deve estar em todas as refeições (italianos, franceses, japoneses comem à noite).</div></div>
+  <div class="myth"><div class="m"><div class="lbl">Mito</div><span class="num">11.</span>Beber durante a refeição engorda.</div><div class="v"><div class="lbl">Verdade</div>Mito. A única boa pesquisa mostra que hidratar-se (1–2 copos) faz comer <em>menos</em>.</div></div>
+</section>
+
+<!-- ========== SEGREDOS ========== -->
+<section id="segredos">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Parte 2 — Os 7 Segredos da Sophie</h2></div>
+  <p class="lead">A solução prática. Cada segredo tem suas atitudes-chave (pílulas). Decore o título + a ideia central de cada um.</p>
+
+  <div class="cardgrid">
+    <div class="secret"><div class="badge">1</div>
+      <h3>Faça as pazes com o seu corpo</h3>
+      <div class="pills"><span>Pare a guerra</span><span>Aceite seu corpo</span><span>Confie em você</span><span>Pare de se pesar</span></div>
+      <p>O peso <strong>não é a causa, mas a consequência</strong> do seu estado de saúde. Primeiro pergunte: por que quero emagrecer? Por que engordei? Lutar contra o corpo é um estresse que o cérebro lê como perigo. <em>"Dance com ele, não brigue."</em></p>
+    </div>
+
+    <div class="secret"><div class="badge">2</div>
+      <h3>Cuide do seu cérebro; ele controla tudo</h3>
+      <div class="pills"><span>Não às dietas</span><span>Reduza o estresse</span><span>Ache a causa</span><span>Cuide do bem-estar</span></div>
+      <p>O cérebro (não o estômago) define o peso — <em>Nature 2015: obesidade é condição neurocomportamental.</em> A pergunta mudou de "por que engordamos?" para <strong>"por que não paramos de comer?"</strong>. Estresse crônico libera cortisol → favorece acúmulo de gordura. Analogia do <strong>sumô</strong>: ciclo privação ↔ exagero engorda (= ciclo de dietas e recaídas).</p>
+    </div>
+
+    <div class="secret"><div class="badge">3</div>
+      <h3>Pense sustentável; não tenha pressa</h3>
+      <div class="pills"><span>Sem milagre</span><span>Progresso, não perfeição</span><span>Habilidade &gt; força de vontade</span><span>Metas realistas</span></div>
+      <p>Não existe alimento/dieta milagroso. O "peso da foto" (emagrecer rápido para um evento) não é real. <strong>Mudar hábitos por repetição</strong> (~3 semanas). Ferramenta útil: <strong>diário alimentar</strong> (registrar fome/saciedade). "A vida começa todos os dias" (Erico Verissimo).</p>
+    </div>
+
+    <div class="secret"><div class="badge">4</div>
+      <h3>Respeite sua fome e viva no presente</h3>
+      <div class="pills"><span>Não engane a fome</span><span>Escute a saciedade</span><span>Viva o presente</span><span>Mindful eating</span></div>
+      <p>Fome e saciedade são <strong>inatas</strong>. A fome é um "telefonema" do cérebro (grelina = hormônio da fome). Se você não atende, ele liga mais forte → risco de exagero/compulsão. A saciedade leva ~<strong>20 minutos</strong> para chegar. <strong>Cuidado com low carb:</strong> sem carboidrato o cérebro entra em cetose e "abafa" a fome (mas ela continua lá) → compulsão.</p>
+    </div>
+
+    <div class="secret"><div class="badge">5</div>
+      <h3>Coma melhor, não menos! Faça as pazes com os alimentos</h3>
+      <div class="pills"><span>Qualidade &gt; calorias</span><span>Comida de verdade</span><span>Sem gula</span><span>Com prazer, sem culpa</span></div>
+      <p>"Não existem alimentos ruins ou bons, existem alimentos." Comer <em>mais e melhor</em> (não menos) equilibra o apetite. <strong>3 passos:</strong> (1) pare de contar calorias; (2) não classifique como bom/ruim/proibido; (3) não use comida como recompensa. Referência: <em>Intuitive Eating</em> (Tribole &amp; Resch).</p>
+    </div>
+
+    <div class="secret"><div class="badge">6</div>
+      <h3>Alimente-se de outras energias</h3>
+      <div class="pills"><span>Rotinas</span><span>Mexa-se (com prazer)</span><span>Durma bem</span><span>Cultive interesses</span></div>
+      <p>O corpo precisa de <strong>ritmo circadiano</strong> (Nobel de Medicina 2017, <em>clock genes</em>). 3 hábitos reduzem obesidade infantil (estudo Ohio, 8.550 crianças): <strong>jantar em família, dormir cedo/suficiente, limitar telas</strong> — <em>independentemente da qualidade da comida</em>. Excesso de exercício também estressa o corpo. "Comer mais e malhar menos."</p>
+    </div>
+
+    <div class="secret"><div class="badge">7</div>
+      <h3>Cozinhe e celebre a comida</h3>
+      <div class="pills"><span>Cozinhar faz bem</span><span>Comida caseira</span><span>Comer junto</span></div>
+      <p>Cozinhar é <strong>a melhor proteção contra obesidade e diabetes tipo 2</strong> (Harvard 2015) e funciona como terapia/meditação. Com ~10 receitas simples você cobre a semana. Comer em família reduz sobrepeso e aumenta consumo de frutas/legumes nas crianças. "Quem ama, cozinha!"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TIPOS DE FOME ========== -->
+<section id="fome">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Os 4 tipos de fome</h2></div>
+  <p class="lead">Conceito muito cobrado. "Você tem fome de quê?" — nem sempre é de comida.</p>
+  <div class="hunger">
+    <div class="hbox f"><h4>🫀 Fome fisiológica</h4><p>Fome celular/do organismo. Não é específica — qualquer alimento saboroso e disponível a mata.</p></div>
+    <div class="hbox s"><h4>👥 Fome social</h4><p>Ligada à situação social. Comemos "no automático", de forma inconsciente, só porque a comida está disponível (festa, ceia).</p></div>
+    <div class="hbox e"><h4>✨ Fome específica / vontade</h4><p>Ligada ao prazer e ao gosto de um alimento determinado (às vezes lembrança da infância). Não é urgente.</p></div>
+    <div class="hbox em"><h4>🌊 Fome emocional</h4><p>Necessidade de comer "algo gostoso". Não se satisfaz com pouco, vem em grande volume e com urgência. Origem: acúmulo de vontades reprimidas pela mentalidade de dieta.</p></div>
+  </div>
+  <p style="margin-top:16px;font-size:.92rem;color:var(--ink-soft)"><strong>Apetite</strong> = fome + vontade de comer. <strong>Compulsão</strong> = ingestão de grande quantidade num tempo limitado (até 2h) com sensação de perda de controle — é um distúrbio do cérebro (não fraqueza) e tem tratamento. A 1ª técnica para sair do ciclo: <strong>parar de fazer dieta restritiva</strong>.</p>
+</section>
+
+<!-- ========== COMER CONSCIENTE ========== -->
+<section id="consciente">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Comer consciente (Mindful Eating)</h2></div>
+  <p class="lead">Prática com raízes no <em>mindfulness</em> budista: estar plenamente presente, sair do piloto automático.</p>
+
+  <h3>Benefícios comprovados</h3>
+  <ul class="dash">
+    <li>Reduz compulsões e controla estados emocionais;</li>
+    <li>Facilita escolhas alimentares conscientes;</li>
+    <li>Desenvolve a percepção de fome e saciedade e cultiva a autoaceitação;</li>
+    <li>Reduz depressão, ansiedade e afeto negativo; aumenta autoestima e qualidade de vida.</li>
+  </ul>
+
+  <h3>Os 5 passos (perguntas-guia)</h3>
+  <div class="cardgrid" style="grid-template-columns:1fr">
+    <div class="card"><h4>1. Respeite seu corpo e sua fome</h4><p>"O que estou sentindo? Como está minha fome?" Respeite as refeições principais; não espere a fome de leão.</p></div>
+    <div class="card"><h4>2. Respeite suas vontades</h4><p>"O que eu quero realmente?" Quer um chocolate? Saboreie depois do almoço.</p></div>
+    <div class="card"><h4>3. Respire fundo e volte ao presente</h4><p>"Estou vivendo o momento?" A respiração profunda reduz o estresse interno.</p></div>
+    <div class="card"><h4>4. Curta o momento</h4><p>"Estou saboreando? Comendo devagar?" Uma garfada por vez, mastigar bem, perceber cor/textura/cheiro.</p></div>
+    <div class="card"><h4>5. Saboreie sem culpa</h4><p>"Estou saboreando sem culpa?" Comer com culpa faz comer mais. Dedique ≥20 min à refeição. "O alimento é seu aliado, não seu inimigo."</p></div>
+  </div>
+</section>
+
+<!-- ========== GLOSSÁRIO ========== -->
+<section id="gloss">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Glossário de conceitos-chave</h2></div>
+  <dl class="gloss">
+    <dt>Nutricionismo</dt><dd>Olhar reducionista que vê o alimento só como soma de nutrientes "bons/ruins". Termo de Gyorgy Scrinis (nutrição + cientificismo).</dd>
+    <dt>Terrorismo nutricional</dt><dd>Demonização de alimentos baseada em pseudociência, gerando medo e culpa ao comer.</dd>
+    <dt>Nutrigenômica</dt><dd>Estudo de como o alimento "conversa" com os genes e modula sua expressão. "Alimentos são informações."</dd>
+    <dt>Epigenética</dt><dd>Mudança na expressão dos genes pelo meio (alimentação, estresse, sono). "O DNA não é destino."</dd>
+    <dt>Classificação NOVA</dt><dd>Categorização dos alimentos por grau de processamento (Grupos 1 a 4). Criada pela equipe de Carlos A. Monteiro (USP).</dd>
+    <dt>Cérebro animal / primitivo</dt><dd>Parte instintiva que controla &gt;80% do comportamento e cuida da sobrevivência. Enxerga gordura como proteção.</dd>
+    <dt>Efeito sanfona</dt><dd>Ciclo de perder e recuperar peso por dietas restritivas sucessivas.</dd>
+    <dt>Cetose</dt><dd>Estado em que o corpo usa gordura como energia (dietas low carb) e "abafa" a fome temporariamente.</dd>
+    <dt>Grelina</dt><dd>Hormônio produzido pelo estômago vazio que sinaliza fome ao cérebro.</dd>
+    <dt>Leptina / adipocinas</dt><dd>Hormônios do tecido adiposo (descoberta da leptina em 1994); a gordura é o maior órgão endócrino do corpo.</dd>
+    <dt>Ortorexia</dt><dd>Transtorno marcado pela obsessão por "comer saudável".</dd>
+    <dt>Comer transtornado</dt><dd>Padrão de restrição e culpa que não chega a ser um transtorno alimentar diagnosticado.</dd>
+    <dt>Efeito Sophie</dt><dd>Ao se autorizar a comer sem culpa, a pessoa relaxa, respeita a saciedade e come menos naturalmente.</dd>
+    <dt>Comida de verdade</dt><dd>Alimentos in natura/minimamente processados — "da feira ou da ala de frescos".</dd>
+  </dl>
+</section>
+
+<!-- ========== CITAÇÕES ========== -->
+<section id="citacoes">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Citações marcantes</h2></div>
+  <div class="quotes">
+    <div class="quote">"Os genes carregam a arma e o meio ambiente puxa o gatilho."</div>
+    <div class="quote">"A nutrição não é uma ciência exata; é biologia, não física."</div>
+    <div class="quote">"Você é o dono da sua fome; não terceirize para outra pessoa, mesmo que seja um profissional da saúde."</div>
+    <div class="quote">"Dieta não é solução — é problema!"</div>
+    <div class="quote">"Em vez de tentar controlar o seu corpo, dance com ele."</div>
+    <div class="quote">"Peso não é a causa, mas a consequência do seu estado de saúde e bem-estar."</div>
+    <div class="quote">"Coma melhor, não menos." · "O alimento é seu aliado, não seu inimigo."</div>
+    <div class="quote">"Que seu remédio seja seu alimento e que seu alimento seja seu remédio." — Hipócrates</div>
+  </div>
+</section>
+
+<!-- ========== FLASHCARDS ========== -->
+<section id="flash">
+  <div class="sec-head"><span class="sec-num">10</span><h2>Flashcards de revisão</h2></div>
+  <p class="lead">Clique no card para virar (pergunta ↔ resposta). Use as setas para navegar. Ótimo para a véspera.</p>
+  <div class="fc-controls">
+    <span class="count" id="fcCount"></span>
+    <button class="btn ghost" id="fcShuffle">🔀 Embaralhar</button>
+  </div>
+  <div class="flashcard" id="flashcard">
+    <div class="side" id="fcSide">Pergunta</div>
+    <div class="q" id="fcText"></div>
+    <div class="hint">toque para virar</div>
+  </div>
+  <div class="fc-nav">
+    <button class="btn" id="fcPrev">← Anterior</button>
+    <button class="btn" id="fcNext">Próximo →</button>
+  </div>
+</section>
+
+<!-- ========== DICAS DE PROVA ========== -->
+<section id="prova">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Dicas de prova</h2></div>
+  <div class="exam">
+    <h3>O que mais costuma cair</h3>
+    <ul>
+      <li>As <strong>3 regras</strong> (diga não às dietas · comida de verdade · cozinhe) e a estatística <strong>90–95%</strong> de recuperação de peso.</li>
+      <li>Quem controla o peso é o <strong>cérebro</strong>, não o estômago — e por que ele lê a perda de peso como perigo.</li>
+      <li>Os <strong>4 tipos de fome</strong> (fisiológica, social, específica, emocional) e a diferença para <strong>compulsão</strong>.</li>
+      <li>Os <strong>7 segredos</strong> em ordem — saber associar título à ideia central.</li>
+      <li><strong>Classificação NOVA</strong> (4 grupos) × <strong>3 grupos alimentares</strong> (energéticos/construtores/reguladores) — não confundir!</li>
+      <li>Conceitos: <strong>nutricionismo, terrorismo nutricional, nutrigenômica, epigenética, efeito sanfona, ortorexia</strong>.</li>
+      <li>Por que <strong>dieta restritiva engorda a longo prazo</strong> e sua ligação com transtornos alimentares (18×; "todos começaram com dieta").</li>
+      <li>Os <strong>5 passos do comer consciente</strong> e a regra dos <strong>20 minutos</strong> da saciedade.</li>
+      <li><strong>Foco em saúde, não em peso</strong>; peso é consequência. Definição de saúde da OMS.</li>
+    </ul>
+  </div>
+  <p style="margin-top:18px;font-size:.9rem;color:var(--ink-soft)"><strong>Pegadinhas comuns:</strong> "caloria de carboidrato = caloria de proteína" (FALSO — vias metabólicas diferentes); "gordura que comemos vira gordura no corpo" (FALSO); "comer de 3 em 3 horas emagrece" (MITO); "DNA é destino" (FALSO — epigenética). A autora <strong>nunca prescreveu dietas</strong> e <strong>nunca fez dieta na vida</strong>.</p>
+</section>
+
+<footer>
+  Guia de estudo baseado em <strong>O Peso das Dietas</strong>, de Sophie Deram (Ed. Sextante).<br>
+  Material de apoio para a disciplina de Nutrição Comportamental · 7ª fase.<br>
+  <span style="opacity:.7">Resumo fiel ao conteúdo conceitual (Introdução, Parte 1 e Parte 2 — os 7 Segredos). A Parte 3 é dedicada a receitas e organização da cozinha.</span>
+</footer>
+
+</div>
+
+<script>
+const cards = [
+  ["Quantas pessoas recuperam o peso após uma dieta restritiva?", "Entre 90% e 95% voltam ao peso inicial ou ganham mais."],
+  ["Quem controla o peso corporal?", "O cérebro (não o estômago nem o metabolismo). A obesidade é vista como condição neurocomportamental."],
+  ["Quais são as 3 regras fundamentais da Sophie Deram?", "1) Diga não às dietas; 2) Coma comida de verdade; 3) Cozinhe!"],
+  ["O que é nutricionismo? (e quem cunhou o termo)", "Olhar reducionista que vê só nutrientes 'bons/ruins'. Termo de Gyorgy Scrinis (nutrição + cientificismo)."],
+  ["O que é nutrigenômica?", "Ciência que estuda como o alimento interage com os genes e modula sua expressão. 'Alimentos são informações.'"],
+  ["Cite os 3 grupos alimentares.", "Energéticos (carbo/gordura), Construtores (proteínas) e Reguladores (vitaminas/minerais)."],
+  ["O que é a classificação NOVA?", "Classifica por grau de processamento: G1 in natura, G2 ingredientes culinários, G3 processados, G4 ultraprocessados."],
+  ["Cite os 4 tipos de fome.", "Fisiológica, Social, Específica (vontade) e Emocional."],
+  ["O que define uma compulsão alimentar?", "Ingestão de grande quantidade em tempo limitado (até 2h) com sensação de perda de controle. É distúrbio do cérebro, tem tratamento."],
+  ["Qual a relação entre dieta restritiva e transtorno alimentar?", "Dieta muito restritiva pode aumentar 18× o risco de TA. Quase todos os TA tratados na USP começaram com uma dieta."],
+  ["Por que a gordura foi demonizada erroneamente?", "Ancel Keys (anos 1950) usou só 7 de 22 países para 'provar' a ligação gordura-coração. A indústria do açúcar financiou pesquisas para culpar a gordura."],
+  ["Quanto tempo a saciedade leva para chegar ao cérebro?", "Cerca de 20 minutos — por isso comer rápido leva a comer demais."],
+  ["O que é o 'efeito Sophie'?", "Ao se autorizar a comer sem culpa, a pessoa relaxa, respeita a saciedade e passa a comer menos naturalmente."],
+  ["Quais 3 hábitos reduzem a obesidade infantil (estudo de Ohio)?", "Jantar em família, dormir cedo/suficiente e limitar telas — independentemente da qualidade da comida."],
+  ["Por que dietas low carb são arriscadas?", "Sem carboidrato o corpo entra em cetose e 'abafa' a fome; ela continua lá e o cérebro pode disparar compulsões."],
+  ["O que é ortorexia?", "Transtorno alimentar caracterizado pela obsessão por 'comer saudável'."],
+  ["Qual a diferença entre o cérebro cortical e o 'animal'?", "Cortical = racional, decide, quer fazer dieta. Animal = instintivo, controla >80% dos atos e cuida da sobrevivência."],
+  ["Complete: 'Em vez de controlar o corpo, ___ com ele.'", "...dance com ele. (Respeitar, escutar e sentir — não brigar.)"],
+  ["Peso é causa ou consequência?", "Consequência do estado de saúde e bem-estar. Por isso o foco deve ser saúde, não peso."],
+  ["Qual livro embasa o 'comer intuitivo'?", "Intuitive Eating, de Evelyn Tribole e Elyse Resch."]
+];
+
+let order = cards.map((_,i)=>i);
+let idx = 0, showingQ = true;
+const elText=document.getElementById('fcText'), elSide=document.getElementById('fcSide'),
+      elCount=document.getElementById('fcCount'), fc=document.getElementById('flashcard');
+
+function render(){
+  const c = cards[order[idx]];
+  showingQ = true;
+  elSide.textContent='Pergunta';
+  elText.className='q'; elText.textContent=c[0];
+  elCount.textContent=`Card ${idx+1} de ${cards.length}`;
+}
+function flip(){
+  const c = cards[order[idx]];
+  showingQ=!showingQ;
+  if(showingQ){elSide.textContent='Pergunta';elText.className='q';elText.textContent=c[0];}
+  else{elSide.textContent='Resposta';elText.className='a';elText.textContent=c[1];}
+}
+fc.addEventListener('click',flip);
+document.getElementById('fcNext').addEventListener('click',()=>{idx=(idx+1)%cards.length;render();});
+document.getElementById('fcPrev').addEventListener('click',()=>{idx=(idx-1+cards.length)%cards.length;render();});
+document.getElementById('fcShuffle').addEventListener('click',()=>{
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  idx=0;render();
+});
+render();
+</script>
+</body>
+</html>

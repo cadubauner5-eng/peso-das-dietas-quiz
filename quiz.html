@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo do Milhão · O Peso das Dietas</title>
+<style>
+:root {
+  --paper:#fbf6ec;
+  --terra:#c2491d;
+  --terra-deep:#9b3413;
+  --olive:#3f5a2f;
+  --olive-deep:#2c3f20;
+  --gold:#d9a441;
+  --gold-light:#f0c86a;
+  --ink:#2a2118;
+  --shadow:rgba(0,0,0,.35);
+  --correct:#27a148;
+  --wrong:#c2491d;
+  --easy:#6db86d;
+  --medium:#d9a441;
+  --hard:#e0705a;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:#111a0a;
+  background-image:
+    radial-gradient(ellipse at 15% 0%,rgba(217,164,65,.18) 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 100%,rgba(194,73,29,.14) 0%,transparent 45%);
+  min-height:100vh;
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  color:#fff;
+  padding:0 16px 56px;
+}
+
+/* ── HEADER ── */
+.top-bar{
+  max-width:860px;margin:0 auto;
+  padding:20px 0 0;text-align:center;
+}
+.top-bar .kicker{
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:8px;
+}
+.top-bar h1{
+  font-size:clamp(1.3rem,4vw,2rem);font-weight:900;
+  color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5);letter-spacing:-.01em;
+}
+.top-bar .sub{font-size:.82rem;color:rgba(255,255,255,.45);margin-top:4px}
+
+/* ── SCREENS ── */
+.screen{display:none;max-width:860px;margin:0 auto;animation:fadeUp .3s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── GLASS CARD ── */
+.glass{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:20px;padding:36px 30px;
+}
+
+/* ── WELCOME ── */
+#screenWelcome .glass{text-align:center;margin-top:32px}
+.book-icon{font-size:4rem;margin-bottom:16px}
+#screenWelcome h2{font-size:1.5rem;color:var(--gold);margin-bottom:12px}
+#screenWelcome p{
+  color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.65;
+  max-width:460px;margin:0 auto 28px;
+}
+.badge-row{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;
+}
+.badge-row span{
+  font-size:.72rem;letter-spacing:.06em;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.13);padding:5px 12px;border-radius:30px;
+  color:rgba(255,255,255,.65);
+}
+
+/* ── BUTTONS ── */
+.btn-gold{
+  background:var(--gold);color:#1a1400;border:none;border-radius:50px;
+  padding:14px 38px;font-size:1rem;font-weight:800;cursor:pointer;
+  transition:.15s;box-shadow:0 4px 20px rgba(217,164,65,.4);
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 6px 24px rgba(217,164,65,.5)}
+.btn-ghost{
+  background:transparent;border:2px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);
+  border-radius:50px;padding:11px 28px;font-size:.9rem;font-weight:600;cursor:pointer;transition:.15s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.45);color:#fff}
+
+/* ── LEVEL SELECTION ── */
+#screenLevels{padding-top:32px}
+.lvl-title{
+  text-align:center;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-bottom:18px;
+}
+.lvl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.lvl-card{
+  background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.1);
+  border-radius:18px;padding:24px 16px 20px;text-align:center;cursor:pointer;transition:.2s;
+}
+.lvl-card:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(217,164,65,.08)}
+.lvl-icon{font-size:2.4rem;margin-bottom:10px}
+.lvl-name{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+.lvl-card.easy .lvl-name{color:var(--easy)}
+.lvl-card.medium .lvl-name{color:var(--medium)}
+.lvl-card.hard .lvl-name{color:var(--hard)}
+.lvl-desc{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.45;margin-bottom:10px}
+.lvl-count{font-size:.68rem;color:rgba(255,255,255,.3)}
+.misto-row{text-align:center;margin-top:8px}
+.back-row{text-align:center;margin-top:12px}
+
+/* ── QUIZ SCREEN ── */
+.quiz-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 0 16px;flex-wrap:wrap;gap:8px;
+}
+.q-progress{font-size:.82rem;color:rgba(255,255,255,.5);font-weight:600}
+.q-level-pill{
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+  padding:4px 13px;border-radius:30px;
+}
+.q-level-pill.easy{background:rgba(109,184,109,.15);color:var(--easy)}
+.q-level-pill.medium{background:rgba(217,164,65,.15);color:var(--medium)}
+.q-level-pill.hard{background:rgba(224,112,90,.15);color:var(--hard)}
+.q-level-pill.misto{background:rgba(155,126,232,.15);color:#b89ef5}
+.q-score-pill{
+  background:rgba(217,164,65,.12);border:1px solid rgba(217,164,65,.28);
+  padding:5px 14px;border-radius:30px;font-size:.82rem;font-weight:700;color:var(--gold);
+}
+
+/* Progress bar */
+.progress-bar{height:4px;background:rgba(255,255,255,.08);border-radius:4px;margin-bottom:18px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:4px;transition:width .4s ease}
+
+/* Prize + main layout */
+.quiz-layout{display:flex;gap:16px;align-items:flex-start}
+.prize-ladder{
+  display:none;flex-direction:column-reverse;gap:3px;
+  width:158px;flex-shrink:0;position:sticky;top:16px;
+}
+.p-row{
+  display:flex;align-items:center;gap:7px;padding:5px 10px;
+  border-radius:7px;font-size:.76rem;color:rgba(255,255,255,.35);
+  transition:.2s;
+}
+.p-row .pn{width:16px;font-size:.63rem;color:rgba(255,255,255,.22)}
+.p-row .pa{font-weight:600;font-variant-numeric:tabular-nums}
+.p-row.safe{border-left:2px solid var(--easy)}
+.p-row.safe .pa{color:var(--easy)}
+.p-row.won{color:rgba(255,255,255,.55);background:rgba(255,255,255,.04)}
+.p-row.current{
+  background:rgba(217,164,65,.18);border:1px solid rgba(217,164,65,.38);
+  color:var(--gold);font-weight:700;
+  animation:pulse 1.8s ease-in-out infinite;
+}
+.p-row.current .pn{color:var(--gold)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+
+/* Question card */
+.q-main{flex:1;min-width:0}
+.q-card{
+  background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.11);
+  border-radius:20px;padding:28px 26px;
+}
+.q-prize-label{
+  display:flex;align-items:center;gap:7px;font-size:.72rem;
+  color:var(--gold);font-weight:700;letter-spacing:.04em;margin-bottom:14px;
+}
+.q-text{
+  font-size:clamp(1rem,2.4vw,1.2rem);font-weight:600;line-height:1.5;
+  color:#fff;margin-bottom:22px;
+}
+
+/* Options */
+.options{display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;align-items:center;gap:13px;
+  background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.1);
+  border-radius:13px;padding:13px 17px;cursor:pointer;transition:.15s;
+  text-align:left;width:100%;color:rgba(255,255,255,.88);
+  font-size:.94rem;line-height:1.4;
+}
+.opt:hover:not(:disabled){
+  background:rgba(217,164,65,.1);border-color:rgba(217,164,65,.45);color:#fff;
+}
+.opt:disabled{cursor:default}
+.opt-letter{
+  width:32px;height:32px;min-width:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.82rem;
+  border:2px solid rgba(255,255,255,.22);color:rgba(255,255,255,.65);transition:.15s;flex-shrink:0;
+}
+.opt:hover:not(:disabled) .opt-letter{background:var(--gold);border-color:var(--gold);color:#1a1400}
+.opt.correct{background:rgba(39,161,72,.18);border-color:#27a148;color:#fff}
+.opt.correct .opt-letter{background:#27a148;border-color:#27a148;color:#fff}
+.opt.wrong{background:rgba(194,73,29,.18);border-color:var(--terra);color:rgba(255,255,255,.65)}
+.opt.wrong .opt-letter{background:var(--terra);border-color:var(--terra);color:#fff}
+
+/* Feedback card */
+.feedback{
+  display:none;margin-top:14px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
+  border-radius:16px;padding:20px 22px;
+  animation:slideUp .28s ease;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.feedback.show{display:block}
+.fb-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.fb-icon{font-size:1.5rem}
+.fb-title{font-size:1rem;font-weight:700}
+.fb-title.correct{color:#7ec87e}
+.fb-title.wrong{color:#ff8f7a}
+.fb-correct-ans{
+  font-size:.86rem;color:rgba(255,255,255,.65);line-height:1.5;margin-bottom:12px;
+}
+.fb-src{
+  background:rgba(217,164,65,.09);border-left:3px solid var(--gold);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  font-size:.83rem;color:rgba(255,255,255,.7);line-height:1.55;margin-bottom:16px;
+}
+.fb-src strong{color:var(--gold-light)}
+.btn-next{
+  background:var(--gold);color:#1a1400;border:none;border-radius:30px;
+  padding:12px 28px;font-size:.92rem;font-weight:800;cursor:pointer;
+  transition:.15s;width:100%;
+}
+.btn-next:hover{background:var(--gold-light)}
+
+/* ── END SCREEN ── */
+.end-card{text-align:center;margin-top:32px}
+.end-trophy{font-size:4.5rem;margin-bottom:12px}
+.end-prize{
+  font-size:2.6rem;font-weight:900;color:var(--gold);
+  text-shadow:0 2px 20px rgba(217,164,65,.5);margin:6px 0 6px;
+}
+.end-score-txt{font-size:.95rem;color:rgba(255,255,255,.55);margin-bottom:18px}
+.end-msg{
+  font-size:1.05rem;line-height:1.65;color:rgba(255,255,255,.8);
+  max-width:460px;margin:0 auto 28px;
+}
+.end-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Review section */
+.review-wrap{max-width:860px;margin:0 auto;padding-bottom:16px}
+.review-hdr{
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin:30px 0 12px;
+}
+.review-item{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;padding:14px 16px;margin-bottom:8px;
+}
+.review-q{font-size:.87rem;color:rgba(255,255,255,.68);margin-bottom:6px;line-height:1.45}
+.review-ans{font-size:.82rem;color:#7ec87e;font-weight:600}
+.review-src{font-size:.74rem;color:rgba(255,255,255,.35);margin-top:4px;font-style:italic}
+
+/* ── RESPONSIVE ── */
+@media(min-width:640px){
+  .prize-ladder{display:flex}
+}
+@media(max-width:520px){
+  .glass,.q-card{padding:22px 18px}
+  .lvl-grid{grid-template-columns:1fr}
+  .opt{padding:12px 14px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="top-bar">
+  <div class="kicker">Quiz de Estudo · Nutrição Comportamental</div>
+  <h1>O Peso das Dietas</h1>
+  <div class="sub">Sophie Deram</div>
+</div>
+
+<!-- ══════════ WELCOME ══════════ -->
+<div class="screen active" id="screenWelcome">
+  <div class="glass">
+    <div class="book-icon">📚</div>
+    <h2>Jogo do Milhão</h2>
+    <p>Teste seu conhecimento sobre o livro de Sophie Deram. Ao acertar, você descobre exatamente <strong style="color:var(--gold)">onde no livro</strong> aquele conceito está — ideal para revisar antes da prova!</p>
+    <div class="badge-row">
+      <span>🌱 Fácil · Médio · Difícil</span>
+      <span>🎲 36 perguntas</span>
+      <span>📖 Referência no livro</span>
+      <span>📱 Funciona no celular</span>
+    </div>
+    <button class="btn-gold" onclick="showLevels()">Escolher nível →</button>
+  </div>
+</div>
+
+<!-- ══════════ LEVELS ══════════ -->
+<div class="screen" id="screenLevels">
+  <p class="lvl-title">Escolha o nível de dificuldade</p>
+  <div class="lvl-grid">
+    <div class="lvl-card easy" onclick="startGame('facil')">
+      <div class="lvl-icon">🌱</div>
+      <div class="lvl-name">Fácil</div>
+      <div class="lvl-desc">Tese central, regras fundamentais, definições básicas e conceitos principais.</div>
+      <div class="lvl-count">12 perguntas disponíveis · 10 por partida</div>
+    </div>
+    <div class="lvl-card medium" onclick="startGame('medio')">
+      <div class="lvl-icon">🧩</div>
+      <div class="lvl-name">Médio</div>
+      <div class="lvl-desc">Mitos, segredos, tipos de fome, epigenética e detalhes importantes.</div>
+      <div class="lvl-count">12 perguntas disponíveis · 10 por partida</div>
+    </div>
+    <div class="lvl-card hard" onclick="startGame('dificil')">
+      <div class="lvl-icon">🔬</div>
+      <div class="lvl-name">Difícil</div>
+      <div class="lvl-desc">Pesquisadores, estudos científicos, referências bibliográficas e datas.</div>
+      <div class="lvl-count">12 perguntas disponíveis · 10 por partida</div>
+    </div>
+  </div>
+  <div class="misto-row">
+    <button class="btn-ghost" onclick="startGame('misto')">🎲 Misturar todos os níveis</button>
+  </div>
+  <div class="back-row">
+    <button class="btn-ghost" onclick="showScreen('screenWelcome')" style="font-size:.82rem;padding:8px 20px;opacity:.55">← Voltar</button>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div class="screen" id="screenQuiz">
+  <div class="quiz-topbar">
+    <div class="q-progress" id="qProgress">Questão 1 de 10</div>
+    <span class="q-level-pill medium" id="qLevelPill">Médio</span>
+    <div class="q-score-pill" id="qScore">✓ 0</div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+  <div class="quiz-layout">
+    <!-- Prize ladder (desktop) -->
+    <div class="prize-ladder" id="prizeLadder"></div>
+
+    <!-- Question area -->
+    <div class="q-main">
+      <div class="q-card">
+        <div class="q-prize-label">🏆 <span id="qPrize">R$1.000</span></div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="qOptions"></div>
+      </div>
+
+      <div class="feedback" id="feedbackCard">
+        <div class="fb-head">
+          <span class="fb-icon" id="fbIcon">✓</span>
+          <span class="fb-title" id="fbTitle">Correto!</span>
+        </div>
+        <div class="fb-correct-ans" id="fbCorrectAns"></div>
+        <div class="fb-src" id="fbSrc"></div>
+        <button class="btn-next" id="btnNext" onclick="nextQuestion()">Próxima pergunta →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ END ══════════ -->
+<div class="screen" id="screenEnd">
+  <div class="glass end-card">
+    <div class="end-trophy" id="endTrophy">🏆</div>
+    <div class="end-prize" id="endPrize">R$0</div>
+    <div class="end-score-txt" id="endScoreTxt">0 de 10 corretas</div>
+    <div class="end-msg" id="endMsg"></div>
+    <div class="end-btns">
+      <button class="btn-gold" onclick="restartSame()">Jogar novamente</button>
+      <button class="btn-ghost" onclick="showLevels()">Mudar nível</button>
+    </div>
+  </div>
+  <div class="review-wrap" id="reviewWrap"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// BANCO DE QUESTÕES
+// ═══════════════════════════════════════════════
+const DB = {
+  facil: [
+    {
+      q: "Qual é a tese central do livro 'O Peso das Dietas'?",
+      opts:[
+        "Calorias são o único fator que determina o peso corporal",
+        "Dietas restritivas não funcionam a longo prazo — o foco deve ser saúde, não peso",
+        "Malhar todos os dias é suficiente para emagrecer com saúde",
+        "O estômago controla a fome e o peso do corpo"
+      ],a:1,
+      src:"<strong>Tese Central · Introdução</strong> — '90 a 95% das pessoas recuperam o peso ou ganham mais. Dieta não é solução: é problema.'"
+    },
+    {
+      q: "Segundo Sophie Deram, quem realmente controla o peso corporal?",
+      opts:["O estômago e a digestão","O metabolismo e a tireoide","O cérebro","A força de vontade"],a:2,
+      src:"<strong>Mito 2 / Segredo 2</strong> — 'Quem controla o peso é o cérebro.' / 'Cuide do seu cérebro; ele controla tudo.'"
+    },
+    {
+      q: "Que porcentagem de pessoas recupera o peso (ou engorda mais) após uma dieta restritiva?",
+      opts:["Cerca de 50%","Em torno de 70%","Entre 90% e 95%","Aproximadamente 30%"],a:2,
+      src:"<strong>Tese Central · Introdução</strong> — '90% a 95% das pessoas recuperam o peso ou ganham mais após dietas restritivas.'"
+    },
+    {
+      q: "Quais são as 3 regras fundamentais de Sophie Deram?",
+      opts:[
+        "Malhar, contar calorias e beber muita água",
+        "Diga não às dietas · Coma comida de verdade · Cozinhe!",
+        "Jejue, coma proteínas e evite carboidratos à noite",
+        "Evite gordura, açúcar e sal"
+      ],a:1,
+      src:"<strong>Tese Central · As 3 regras fundamentais</strong> — válidas para todos, sem exceção."
+    },
+    {
+      q: "Quantos tipos de fome existem segundo o livro?",
+      opts:["2 tipos","3 tipos","4 tipos","6 tipos"],a:2,
+      src:"<strong>Capítulo 06 · Os 4 tipos de fome</strong> — fisiológica, social, específica (vontade) e emocional."
+    },
+    {
+      q: "Quanto tempo a saciedade demora para chegar ao cérebro?",
+      opts:["Cerca de 5 minutos","Aproximadamente 10 minutos","Cerca de 20 minutos","Em torno de 30 minutos"],a:2,
+      src:"<strong>Segredo 4 · 'Respeite sua fome e viva no presente'</strong> — 'A saciedade leva ~20 minutos para chegar — comer rápido leva a comer demais.'"
+    },
+    {
+      q: "O que é ortorexia?",
+      opts:[
+        "Medo exagerado de alimentos industrializados",
+        "Compulsão por alimentos doces",
+        "Transtorno marcado pela obsessão por comer saudável",
+        "Alergia alimentar múltipla"
+      ],a:2,
+      src:"<strong>Capítulo 2 / Glossário</strong> — 'Ortorexia: transtorno marcado pela obsessão por comer saudável. Demonizar industrializados também é terrorismo nutricional.'"
+    },
+    {
+      q: "Qual deve ser o foco principal segundo Sophie Deram?",
+      opts:[
+        "Atingir o peso ideal na balança",
+        "Ter o IMC dentro da faixa normal",
+        "Saúde e bem-estar — o peso é consequência",
+        "Eliminar alimentos ultraprocessados completamente"
+      ],a:2,
+      src:"<strong>Tese Central</strong> — 'O foco deve ser sempre saúde e bem-estar, não o peso. O peso é consequência do estado de saúde — não a causa.'"
+    },
+    {
+      q: "O que significa 'comida de verdade' no livro?",
+      opts:[
+        "Apenas alimentos orgânicos certificados",
+        "Somente frutas, verduras e legumes",
+        "Alimentos in natura ou minimamente processados",
+        "Alimentos sem glúten e sem lactose"
+      ],a:2,
+      src:"<strong>Segredo 5 / Glossário</strong> — 'Comida de verdade: alimentos in natura/minimamente processados — da feira ou da ala de frescos.'"
+    },
+    {
+      q: "Segundo estudo de Harvard (2015), cozinhar é a melhor proteção contra quais doenças?",
+      opts:["Câncer e hipertensão","Obesidade e diabetes tipo 2","Depressão e ansiedade","Doenças cardiovasculares"],a:1,
+      src:"<strong>Segredo 7 · 'Cozinhe e celebre a comida'</strong> — 'Cozinhar é a melhor proteção contra obesidade e diabetes tipo 2 (Harvard 2015). Com ~10 receitas simples você cobre a semana.'"
+    },
+    {
+      q: "Qual tipo de alimento pertence ao Grupo 4 da classificação NOVA?",
+      opts:[
+        "Frutas, verduras e legumes",
+        "Queijos artesanais e pães caseiros",
+        "Azeite, sal e açúcar de cozinha",
+        "Refrigerante, salsicha e biscoitos industriais"
+      ],a:3,
+      src:"<strong>Capítulo 2 · Classificação NOVA</strong> — 'Grupo 4: ultraprocessados (refrigerante, salsicha, biscoito) — associados a maior ganho de peso independentemente das calorias.'"
+    },
+    {
+      q: "O açúcar e a gordura ativam no cérebro o mesmo receptor de recompensa que qual substância?",
+      opts:["Álcool","Nicotina","Cocaína","Morfina"],a:2,
+      src:"<strong>Capítulo 1 · Neurociência</strong> — 'O açúcar e a gordura ativam o mesmo receptor de recompensa da cocaína.' São alimentos, não drogas — mas causam adaptação."
+    },
+    {
+      q: "O que é 'terrorismo nutricional' segundo o livro?",
+      opts:[
+        "Medo excessivo de comer em público ou em restaurantes",
+        "Demonização de alimentos baseada em pseudociência, gerando medo e culpa ao comer",
+        "Propaganda enganosa de alimentos industrializados nas mídias",
+        "Excesso de informações contraditórias sobre dietas na internet"
+      ],a:1,
+      src:"<strong>Capítulo 1 / Glossário · Terrorismo nutricional</strong> — 'Demonização de alimentos baseada em pseudociência, gerando medo e culpa ao comer.'"
+    },
+    {
+      q: "O que o Mito 9 diz sobre comer de 3 em 3 horas?",
+      opts:[
+        "É a melhor estratégia científica para emagrecer",
+        "Acelera o metabolismo de forma comprovada",
+        "O corpo não é máquina — comer sem fome desconecta você da fome física e pode engordar",
+        "É recomendado apenas para atletas de alto rendimento"
+      ],a:2,
+      src:"<strong>Os 11 Mitos · Mito 9</strong> — 'O corpo não é máquina. Comer sem fome só porque deu a hora pode engordar e desconecta você da fome física.'"
+    },
+    {
+      q: "O que o Mito 10 diz sobre comer carboidrato à noite?",
+      opts:[
+        "Carboidrato à noite engorda — é melhor evitar após as 18h",
+        "Só carboidratos complexos podem ser consumidos à noite",
+        "Carboidrato é o combustível do corpo e deve estar em todas as refeições",
+        "Carboidrato à noite só engorda se combinado com gorduras"
+      ],a:2,
+      src:"<strong>Os 11 Mitos · Mito 10</strong> — 'Carboidrato é o combustível do corpo; deve estar em todas as refeições (italianos, franceses, japoneses comem à noite).'"
+    },
+    {
+      q: "Qual é o 1º passo do comer consciente (Mindful Eating)?",
+      opts:[
+        "Respire fundo e volte ao presente",
+        "Curta o momento e saboreie devagar",
+        "Respeite seu corpo e sua fome",
+        "Saboreie sem culpa"
+      ],a:2,
+      src:"<strong>Capítulo 07 · Comer Consciente — 5 passos</strong> — '1º: Respeite seu corpo e sua fome — Respeite as refeições principais; não espere a fome de leão.'"
+    },
+    {
+      q: "O que é 'comer transtornado' (diferente de transtorno alimentar)?",
+      opts:[
+        "Compulsão alimentar severa diagnosticada por psiquiatra",
+        "Comer em horários irregulares sem respeitar rotina",
+        "Padrão de restrição e culpa que não chega a ser um transtorno alimentar diagnosticado",
+        "Intolerância alimentar que causa desconforto ao comer"
+      ],a:2,
+      src:"<strong>Capítulo 4 / Glossário · Comer transtornado</strong> — 'Padrão de restrição e culpa que não chega a ser um transtorno alimentar diagnosticado. A maioria da população já tem um pouco disso.'"
+    },
+    {
+      q: "Quais são os 3 grupos alimentares por função (não confundir com a NOVA)?",
+      opts:[
+        "Naturais, Processados e Ultraprocessados",
+        "Carboidratos, Proteínas e Gorduras",
+        "Energéticos, Construtores e Reguladores",
+        "Vitaminas, Minerais e Fibras"
+      ],a:2,
+      src:"<strong>Capítulo 2 · Descomplicando a nutrição</strong> — Energéticos (carboidratos/gorduras), Construtores (proteínas) e Reguladores (vitaminas/minerais)."
+    },
+    {
+      q: "O que acontece com crianças que jantam em família regularmente, segundo o Capítulo 3?",
+      opts:[
+        "Consomem menos calorias mas praticam menos atividade física",
+        "Têm menor risco de obesidade, comem mais frutas/legumes, têm melhor desempenho escolar e menor risco de drogas",
+        "Aprendem mais sobre nutrição e fazem escolhas mais saudáveis",
+        "Desenvolvem menor risco apenas de doenças cardiovasculares na vida adulta"
+      ],a:1,
+      src:"<strong>Capítulo 3 · 'Comer deveria ser um prazer'</strong> — 'Crianças que jantam em família têm menor risco de obesidade, comem mais frutas/legumes, melhor desempenho escolar e menor risco de drogas.'"
+    },
+    {
+      q: "O Mito 11 afirma que beber durante a refeição engorda. O que a ciência diz?",
+      opts:[
+        "Verdade — a água dilui os sucos gástricos e prejudica a digestão",
+        "Depende — bebidas frias atrapalham, bebidas quentes ajudam",
+        "Mito — a única boa pesquisa mostra que 1–2 copos fazem comer menos",
+        "Verdade parcial — apenas refrigerantes durante a refeição engordam"
+      ],a:2,
+      src:"<strong>Os 11 Mitos · Mito 11</strong> — 'Mito. A única boa pesquisa mostra que hidratar-se (1–2 copos) faz comer menos.'"
+    }
+  ],
+
+  medio: [
+    {
+      q: "Quem cunhou o termo 'nutricionismo' citado no livro?",
+      opts:["Sophie Deram","Carlos A. Monteiro","Gyorgy Scrinis","Michael Pollan"],a:2,
+      src:"<strong>Capítulo 1 / Glossário · Nutricionismo</strong> — 'Olhar reducionista que vê só nutrientes bons/ruins. Termo de Gyorgy Scrinis (nutrição + cientificismo).'"
+    },
+    {
+      q: "Dieta muito restritiva pode aumentar quantas vezes o risco de transtorno alimentar?",
+      opts:["5 vezes","10 vezes","18 vezes","25 vezes"],a:2,
+      src:"<strong>Capítulo 4 · A ditadura da magreza</strong> — 'Dieta restritiva pode aumentar em 18× o risco de TA. Quase todos os TA tratados na USP começaram com uma dieta restritiva.'"
+    },
+    {
+      q: "O que é o 'Efeito Sophie'?",
+      opts:[
+        "Perda rápida de peso ao cortar calorias drasticamente",
+        "Ao se autorizar a comer sem culpa, a pessoa relaxa, respeita a saciedade e come menos naturalmente",
+        "Efeito psicológico de ver a balança reduzir gradualmente",
+        "Benefício metabólico de treinar pela manhã"
+      ],a:1,
+      src:"<strong>Capítulo 4 / Glossário · Efeito Sophie</strong> — 'Ao se autorizar a comer sem culpa, a pessoa se tranquiliza, presta atenção à saciedade e naturalmente come menos.'"
+    },
+    {
+      q: "O que define a compulsão alimentar segundo o livro?",
+      opts:[
+        "Preferência constante por alimentos ultraprocessados",
+        "Comer mais do que o normal em situações sociais",
+        "Ingestão de grande quantidade em até 2h com sensação de perda de controle",
+        "Ansiedade antes das refeições principais"
+      ],a:2,
+      src:"<strong>Capítulo 06 · Tipos de fome e compulsão</strong> — 'Compulsão: ingestão de grande quantidade num tempo limitado (até 2h) com sensação de perda de controle — é distúrbio do cérebro, não fraqueza.'"
+    },
+    {
+      q: "Qual é o 1º segredo de Sophie Deram?",
+      opts:[
+        "Coma melhor, não menos",
+        "Cuide do seu cérebro; ele controla tudo",
+        "Faça as pazes com o seu corpo",
+        "Pense sustentável; não tenha pressa"
+      ],a:2,
+      src:"<strong>Segredo 1 · 'Faça as pazes com o seu corpo'</strong> — 'O peso não é a causa, mas a consequência do seu estado de saúde. Dance com ele, não brigue.'"
+    },
+    {
+      q: "Qual tipo de fome se caracteriza por urgência, grande volume e dificuldade de saciar?",
+      opts:["Fome fisiológica","Fome social","Fome específica","Fome emocional"],a:3,
+      src:"<strong>Capítulo 06 · Fome emocional</strong> — 'Não se satisfaz com pouco, vem em grande volume e com urgência. Origem: acúmulo de vontades reprimidas pela mentalidade de dieta.'"
+    },
+    {
+      q: "O que é nutrigenômica?",
+      opts:[
+        "Ciência que cria alimentos geneticamente modificados",
+        "Estudo de como o alimento interage com os genes e modula sua expressão",
+        "Ramo da nutrição focado em suplementos vitamínicos",
+        "Análise genética para criar dietas personalizadas em laboratório"
+      ],a:1,
+      src:"<strong>Capítulo 1 / Glossário · Nutrigenômica</strong> — 'Ciência que estuda como o alimento interage com a genética. Alimentos são informações, não só calorias.'"
+    },
+    {
+      q: "Segundo o Mito 4, por que contar calorias não é uma boa estratégia?",
+      opts:[
+        "As pessoas frequentemente erram os cálculos",
+        "Calorias não têm nenhum impacto real no peso",
+        "Tira o prazer de comer e ignora a qualidade — alimento é informação, não apenas energia",
+        "É impossível medir calorias com precisão no cotidiano"
+      ],a:2,
+      src:"<strong>Os 11 Mitos · Mito 4</strong> — 'Tira o prazer e ignora a qualidade. 150 kcal de refrigerante ≠ 150 kcal de legumes — alimento é informação.'"
+    },
+    {
+      q: "O que é epigenética?",
+      opts:[
+        "Estudo da memória genética transmitida entre gerações",
+        "Mudança permanente na sequência do DNA por fatores externos",
+        "Mudança na expressão dos genes pelo meio ambiente: alimentação, estresse, sono",
+        "Análise de genes para prever predisposição a doenças"
+      ],a:2,
+      src:"<strong>Glossário · Epigenética</strong> — 'Mudança na expressão dos genes pelo meio (alimentação, estresse, sono). O DNA não é destino.'"
+    },
+    {
+      q: "Quais 3 hábitos reduziram a obesidade infantil no estudo de Ohio (8.550 crianças)?",
+      opts:[
+        "Comer frutas diariamente, beber água e praticar esporte",
+        "Jantar em família, dormir cedo/suficiente e limitar telas — independente da qualidade da comida",
+        "Evitar açúcar, consumir verduras e fazer atividade física",
+        "Tomar vitaminas, reduzir carboidratos e dormir 8 horas"
+      ],a:1,
+      src:"<strong>Segredo 6 · 'Alimente-se de outras energias'</strong> — Estudo Ohio (8.550 crianças): jantar em família, dormir cedo/suficiente, limitar telas — independentemente da qualidade da comida."
+    },
+    {
+      q: "O que é grelina?",
+      opts:[
+        "Hormônio da saciedade produzido pelo tecido adiposo",
+        "Enzima digestiva produzida no estômago",
+        "Substância que acelera o metabolismo em situações de estresse",
+        "Hormônio produzido pelo estômago vazio que sinaliza fome ao cérebro"
+      ],a:3,
+      src:"<strong>Segredo 4 / Glossário · Grelina</strong> — 'Hormônio produzido pelo estômago vazio que sinaliza fome ao cérebro. A fome é um telefonema do cérebro.'"
+    },
+    {
+      q: "O que o Mito 6 revela sobre a gordura que consumimos?",
+      opts:[
+        "A gordura que comemos se acumula diretamente no tecido adiposo",
+        "Gorduras saturadas são sempre prejudiciais à saúde",
+        "A gordura que comemos não vira gordura no corpo — e é essencial para o organismo",
+        "Apenas gorduras trans devem ser evitadas"
+      ],a:2,
+      src:"<strong>Os 11 Mitos · Mito 6</strong> — 'A gordura que comemos não vira gordura no corpo. É essencial (cérebro, hormônios, colesterol, saciedade).'"
+    },
+    {
+      q: "Qual é o 7º e último segredo de Sophie Deram?",
+      opts:[
+        "Respeite sua fome e viva no presente",
+        "Alimente-se de outras energias",
+        "Cozinhe e celebre a comida",
+        "Pense sustentável; não tenha pressa"
+      ],a:2,
+      src:"<strong>Segredo 7 · 'Cozinhe e celebre a comida'</strong> — 'Quem ama, cozinha!' Comer em família reduz sobrepeso e aumenta consumo de frutas/legumes nas crianças."
+    },
+    {
+      q: "O que o Mito 7 revela sobre produtos light e diet?",
+      opts:[
+        "São a melhor opção para quem quer emagrecer com saúde",
+        "Ao tirar a gordura, a indústria adiciona açúcar/farinhas — enganam o cérebro e dão pouca satisfação",
+        "São benéficos se consumidos com moderação dentro de uma dieta equilibrada",
+        "O único problema é o adoçante artificial presente neles"
+      ],a:1,
+      src:"<strong>Os 11 Mitos · Mito 7</strong> — 'Ao tirar gordura, a indústria adiciona açúcar/farinhas. Enganam o cérebro e dão pouca satisfação.'"
+    },
+    {
+      q: "O que é 'apetite' segundo o livro, diferente de fome?",
+      opts:[
+        "Sinônimo de fome — a mesma coisa com outro nome",
+        "O impulso de comer causado por estresse emocional",
+        "Fome + vontade de comer",
+        "A sensação de prazer antecipado antes de uma refeição"
+      ],a:2,
+      src:"<strong>Capítulo 06 · Tipos de fome</strong> — 'Apetite = fome + vontade de comer.'"
+    },
+    {
+      q: "O que o 3º segredo diz sobre a mudança de hábitos?",
+      opts:[
+        "Exige força de vontade intensa durante pelo menos 3 meses",
+        "Habilidade substitui força de vontade — a mudança acontece por repetição (~3 semanas)",
+        "Suplementos vitamínicos facilitam a mudança de hábito alimentar",
+        "A mudança deve ser radical e imediata para ser eficaz"
+      ],a:1,
+      src:"<strong>Segredo 3 · 'Pense sustentável; não tenha pressa'</strong> — 'Mudar hábitos por repetição (~3 semanas). Habilidade > força de vontade. Metas realistas.'"
+    },
+    {
+      q: "O que o livro diz sobre comer com culpa versus comer com prazer?",
+      opts:[
+        "A culpa ajuda a controlar as porções e evitar excessos",
+        "A diferença é apenas psicológica — não afeta o corpo",
+        "Comer com culpa influencia negativamente digestão, metabolismo e leva a comer mais",
+        "A culpa só é prejudicial se for intensa e frequente"
+      ],a:2,
+      src:"<strong>Capítulo 3 · 'Comer deveria ser um prazer'</strong> — 'O comportamento é tão importante quanto os nutrientes. Comer com culpa é diferente de comer com prazer — o estresse no momento da refeição influencia digestão e metabolismo.'"
+    },
+    {
+      q: "O que é a 'fome social' segundo o livro?",
+      opts:[
+        "Fome que surge ao ver outras pessoas comendo ao redor",
+        "Comer de forma inconsciente no automático porque a comida está disponível em situação social",
+        "Necessidade psicológica de compartilhar refeições com outras pessoas",
+        "Vontade específica de um alimento associado a memórias afetivas"
+      ],a:1,
+      src:"<strong>Capítulo 06 · Fome social</strong> — 'Ligada à situação social. Comemos no automático, de forma inconsciente, só porque a comida está disponível (festa, ceia).'"
+    },
+    {
+      q: "O que o Mito 3 diz sobre fazer dieta?",
+      opts:[
+        "Dieta emagrece de forma permanente se for seguida com disciplina",
+        "Só funciona a curto prazo — a longo prazo aumenta o apetite e desacelera o metabolismo (efeito sanfona)",
+        "Dieta funciona mas precisa ser combinada com exercício intenso",
+        "Dieta só não funciona para pessoas com resistência à insulina"
+      ],a:1,
+      src:"<strong>Os 11 Mitos · Mito 3</strong> — 'Só a curto prazo. A longo prazo aumenta o apetite e desacelera o metabolismo → efeito sanfona.'"
+    },
+    {
+      q: "Qual é o 5º e último passo do comer consciente (Mindful Eating)?",
+      opts:[
+        "Respeite suas vontades — pergunte o que você quer realmente",
+        "Respire fundo e volte ao presente",
+        "Curta o momento — coma devagar, perceba cor, textura e cheiro",
+        "Saboreie sem culpa — dedique ao menos 20 minutos à refeição"
+      ],a:3,
+      src:"<strong>Capítulo 07 · Comer Consciente — 5 passos</strong> — '5º: Saboreie sem culpa. Comer com culpa faz comer mais. Dedique ≥20 min à refeição. O alimento é seu aliado, não seu inimigo.'"
+    },
+    {
+      q: "O que o livro descreve como a função do 'diário alimentar' no Segredo 3?",
+      opts:[
+        "Contar calorias diárias para controlar o peso",
+        "Registrar fome e saciedade para desenvolver autoconhecimento alimentar",
+        "Planejar as refeições da semana com antecedência",
+        "Anotar os alimentos proibidos para evitá-los"
+      ],a:1,
+      src:"<strong>Segredo 3 · 'Pense sustentável; não tenha pressa'</strong> — 'Ferramenta útil: diário alimentar (registrar fome/saciedade).'"
+    }
+  ],
+
+  dificil: [
+    {
+      q: "Qual pesquisador da USP criou a classificação NOVA dos alimentos?",
+      opts:["Sophie Deram","José Ordovas","Carlos A. Monteiro","Gary Taubes"],a:2,
+      src:"<strong>Capítulo 2 · Descomplicando a nutrição</strong> — 'Classificação NOVA (Carlos A. Monteiro, USP — Guia Alimentar 2014 / NOVA 2016), por grau de processamento.'"
+    },
+    {
+      q: "Qual foi o erro metodológico de Ancel Keys nos anos 1950 que demonizou a gordura?",
+      opts:[
+        "Não controlou o consumo de açúcar nos participantes",
+        "Selecionou apenas 7 de 22 países estudados para 'provar' a ligação gordura-doença cardíaca",
+        "Criou a pirâmide alimentar sem aprovação científica",
+        "Financiou os estudos com dinheiro da indústria do leite"
+      ],a:1,
+      src:"<strong>Capítulo 1 · Erro histórico da gordura</strong> — 'Ancel Keys selecionou só 7 dos 22 países estudados para provar que gordura causa doença cardíaca. Estudos BMJ 2013, Annals 2014 e PURE/Lancet 2017 reabilitaram a gordura.'"
+    },
+    {
+      q: "O Nobel de Medicina de 2017, citado no Segredo 6, foi concedido pelo estudo do quê?",
+      opts:[
+        "Microbioma intestinal e sua relação com obesidade",
+        "Leptina e outros hormônios do tecido adiposo",
+        "Ritmo circadiano (clock genes)",
+        "Neuroplasticidade e comportamento alimentar"
+      ],a:2,
+      src:"<strong>Segredo 6 · 'Alimente-se de outras energias'</strong> — 'O corpo precisa de ritmo circadiano (Nobel de Medicina 2017, clock genes).'"
+    },
+    {
+      q: "Qual é o nome do programa de transtornos alimentares do HC-FMUSP que Sophie Deram coordena a área de genética?",
+      opts:["PRONUT","AMBULIM","NUPENS","GTANU"],a:1,
+      src:"<strong>Tese Central · Introdução</strong> — 'Sophie Deram coordena a genética do AMBULIM — programa de transtornos alimentares do HC-FMUSP.'"
+    },
+    {
+      q: "O que a revista Nature (2015) declarou sobre obesidade, citado no Segredo 2?",
+      opts:[
+        "A obesidade é causada principalmente por fatores genéticos herdados",
+        "Exercício físico intenso é o único tratamento eficaz para obesidade",
+        "Obesidade é uma condição neurocomportamental",
+        "Dietas com baixo teor de carboidrato são a solução mais eficiente"
+      ],a:2,
+      src:"<strong>Segredo 2 · 'Cuide do seu cérebro; ele controla tudo'</strong> — Nature 2015: 'obesidade é condição neurocomportamental.' A pergunta mudou de 'por que engordamos?' para 'por que não paramos de comer?'"
+    },
+    {
+      q: "Qual documentário revelou que a indústria do açúcar financiou pesquisas para desviar a culpa para a gordura?",
+      opts:["Fed Up","Forks Over Knives","Sugar Coated / Doce Mentira","Food, Inc."],a:2,
+      src:"<strong>Capítulo 1 · Erro histórico da gordura</strong> — 'A indústria do açúcar financiou pesquisadores para culpar a gordura (documentário Sugar Coated / Doce Mentira).'"
+    },
+    {
+      q: "O livro 'Intuitive Eating' (comer intuitivo), referenciado no Segredo 5, foi escrito por:",
+      opts:[
+        "Sophie Deram e Carlos Monteiro",
+        "Michael Pollan e Gary Taubes",
+        "Evelyn Tribole e Elyse Resch",
+        "Ellyn Satter e Jon Kabat-Zinn"
+      ],a:2,
+      src:"<strong>Segredo 5 · 'Coma melhor, não menos'</strong> — Referência: Intuitive Eating (Tribole &amp; Resch). Base do conceito de comer intuitivo abordado no livro."
+    },
+    {
+      q: "Qual frase do Prof. José Ordovas (Universidade Tufts) sobre nutrigenômica é citada no livro?",
+      opts:[
+        "'Somos literalmente o que comemos'",
+        "'A alimentação é o principal fator ambiental na expressão dos genes'",
+        "'Os genes determinam 80% do peso corporal'",
+        "'Nutrição é a medicina preventiva do século XXI'"
+      ],a:1,
+      src:"<strong>Capítulo 1 · Nutrigenômica</strong> — 'A alimentação é o principal fator ambiental na expressão dos genes (Prof. José Ordovas, Tufts).'"
+    },
+    {
+      q: "O que é cetose e por que o livro a considera problemática em dietas low carb?",
+      opts:[
+        "Estado de queima muscular; problemático pois causa perda de massa magra",
+        "Estado de hipoglicemia; problemático pois provoca cansaço extremo",
+        "Estado em que o corpo usa gordura como energia e abafa temporariamente a fome — que continua presente, com risco de compulsão",
+        "Estado de aceleração metabólica; problemático pois aumenta o colesterol"
+      ],a:2,
+      src:"<strong>Segredo 4 / Glossário · Cetose</strong> — 'Sem carboidrato o cérebro entra em cetose e abafa a fome (mas ela continua lá) → risco de compulsão.'"
+    },
+    {
+      q: "O que o estudo com gêmeos, citado no Capítulo 4 (Kirsi Pietiläinen), concluiu?",
+      opts:[
+        "Gêmeos com mesma genética sempre têm o mesmo peso ao longo da vida",
+        "O exercício físico tem mais impacto que a dieta no controle do peso",
+        "Quem fez mais dieta era mais gordo",
+        "Gêmeos que dormem mais têm menor risco de desenvolver obesidade"
+      ],a:2,
+      src:"<strong>Capítulo 4 · A ditadura da magreza</strong> — 'Estudo com gêmeos: quem fez mais dieta era mais gordo.' / 'Fazer dieta engorda?' (Kirsi Pietiläinen)."
+    },
+    {
+      q: "Qual é a definição de 'comer bem' de Ellyn Satter, citada no Capítulo 4?",
+      opts:[
+        "Comer alimentos orgânicos em quantidade moderada, evitando excessos",
+        "Seguir uma dieta balanceada com os 3 grupos alimentares em cada refeição",
+        "Comer quando se tem fome até a saciedade, escolhendo por prazer, de forma flexível e variada",
+        "Fazer 5 refeições por dia com controle rigoroso de porções"
+      ],a:2,
+      src:"<strong>Capítulo 4 · Comer bem (Ellyn Satter)</strong> — 'Comer quando se tem fome até a saciedade, escolhendo por prazer, de forma flexível e variada.'"
+    },
+    {
+      q: "A gastronomia francesa foi declarada patrimônio imaterial da humanidade por qual organização?",
+      opts:[
+        "OMS — Organização Mundial da Saúde",
+        "FAO — Food and Agriculture Organization",
+        "Unesco",
+        "ONU — Organização das Nações Unidas"
+      ],a:2,
+      src:"<strong>Capítulo 3 · 'Comer deveria ser um prazer'</strong> — 'Todo mundo tem direito ao prazer de comer (diretriz francesa). A gastronomia francesa é patrimônio da humanidade (Unesco).'"
+    },
+    {
+      q: "Qual livro de Gary Taubes é citado no Capítulo 1 para embasar que 'nutrição é biologia, não física'?",
+      opts:[
+        "O Paradoxo da Gordura",
+        "Por que engordamos",
+        "A Grande Mentira da Gordura",
+        "Comer ou não comer"
+      ],a:1,
+      src:"<strong>Capítulo 1 · Terrorismo nutricional</strong> — 'A nutrição não é ciência exata — é biologia, não física (Michael Pollan; Gary Taubes, Por que engordamos).'"
+    },
+    {
+      q: "A estatística '49%' citada no Capítulo 4 se refere a quê?",
+      opts:[
+        "Percentual de pessoas que desenvolvem obesidade após anos de dieta",
+        "Taxa de abandono das dietas nos primeiros 30 dias",
+        "Percentual de pessoas que têm compulsão alimentar pós-dieta",
+        "Proporção de obesos que já tentaram dieta restritiva"
+      ],a:2,
+      src:"<strong>Capítulo 4 · A ditadura da magreza</strong> — '49% têm compulsão pós-dieta; 2/3 recuperam mais peso do que perderam.'"
+    },
+    {
+      q: "Quando foi descoberta a leptina e o que essa descoberta revelou?",
+      opts:[
+        "Descoberta em 2001; revelou que o estômago controla o apetite via hormônios",
+        "Descoberta em 1994; revelou que a gordura é o maior órgão endócrino do corpo",
+        "Descoberta em 1988; revelou o papel dos hormônios na velocidade da digestão",
+        "Descoberta em 2005; revelou a ligação entre obesidade e inflamação crônica"
+      ],a:1,
+      src:"<strong>Glossário · Leptina / adipocinas</strong> — 'Hormônios do tecido adiposo (descoberta da leptina em 1994); a gordura é o maior órgão endócrino do corpo.'"
+    },
+    {
+      q: "O que representa o 'paradoxo francês' citado no Capítulo 3?",
+      opts:[
+        "Franceses comem mais gordura saturada mas têm menos doenças cardíacas",
+        "Saber mais sobre nutrição não reduziu a obesidade — e a atitude relaxada com a comida está ligada a menos sobrepeso",
+        "A França tem a menor taxa de obesidade da Europa apesar da culinária rica",
+        "Franceses consomem vinho que neutraliza os efeitos negativos da gordura"
+      ],a:1,
+      src:"<strong>Capítulo 3 · Estudo EUA × França</strong> — 'Saber mais de nutrição não significou menos obesidade (paradoxo francês). Americanas: culpa. Francesas: prazer.'"
+    },
+    {
+      q: "No Segredo 2, qual pergunta substituiu 'por que engordamos?' na nova visão da obesidade?",
+      opts:[
+        "'Como o cérebro regula o apetite?'",
+        "'Quais genes causam obesidade?'",
+        "'Por que não paramos de comer?'",
+        "'Como o metabolismo influencia o peso?'"
+      ],a:2,
+      src:"<strong>Segredo 2 · 'Cuide do seu cérebro; ele controla tudo'</strong> — 'A pergunta mudou de por que engordamos? para por que não paramos de comer?'"
+    },
+    {
+      q: "Quanto tempo leva a reeducação do paladar segundo o Capítulo 2?",
+      opts:["Cerca de 1 semana","Aproximadamente 3 semanas","Em torno de 1 mês","Pelo menos 3 meses"],a:1,
+      src:"<strong>Capítulo 2 · Descomplicando a nutrição</strong> — 'A reeducação do paladar leva ~3 semanas.' Açúcar e gordura têm efeito de adaptação — são alimentos, não drogas."
+    },
+    {
+      q: "A frase de Erico Verissimo 'A vida começa todos os dias', citada no Segredo 3, representa qual ideia central?",
+      opts:[
+        "A importância de ter disciplina diária rigorosa na alimentação",
+        "Cada dia é uma nova oportunidade de construir hábitos — progresso, não perfeição",
+        "A necessidade de reiniciar a dieta após cada recaída alimentar",
+        "Celebrar cada dia de alimentação saudável como uma conquista"
+      ],a:1,
+      src:"<strong>Segredo 3 · 'Pense sustentável; não tenha pressa'</strong> — 'A vida começa todos os dias' (Erico Verissimo) — ideia de que não existe recomeço, existe continuidade."
+    },
+    {
+      q: "Qual é a 1ª técnica citada no livro para sair do ciclo de compulsão alimentar?",
+      opts:[
+        "Iniciar psicoterapia cognitivo-comportamental",
+        "Reduzir gradualmente as porções ao longo de semanas",
+        "Parar de fazer dieta restritiva",
+        "Praticar meditação mindfulness antes das refeições"
+      ],a:2,
+      src:"<strong>Capítulo 06 · Tipos de fome — Compulsão</strong> — 'A 1ª técnica para sair do ciclo: parar de fazer dieta restritiva.'"
+    }
+  ]
+};
+
+// ═══════════════════════════════════════════════
+// PRÊMIOS
+// ═══════════════════════════════════════════════
+const PRIZES = [
+  {v:1000,safe:false},{v:2000,safe:false},{v:5000,safe:false},
+  {v:10000,safe:true},{v:20000,safe:false},{v:50000,safe:false},
+  {v:100000,safe:true},{v:300000,safe:false},{v:500000,safe:false},
+  {v:1000000,safe:false}
+];
+
+function fmtPrize(v){
+  if(v>=1000000)return'R$1.000.000';
+  return'R$'+v.toLocaleString('pt-BR');
+}
+
+// ═══════════════════════════════════════════════
+// ESTADO DO JOGO
+// ═══════════════════════════════════════════════
+let G={
+  level:'',questions:[],current:0,score:0,
+  wrong:[],answered:false,
+  _correctIdx:0,_opts:[]
+};
+
+// ═══════════════════════════════════════════════
+// NAVEGAÇÃO
+// ═══════════════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showLevels(){showScreen('screenLevels')}
+
+// ═══════════════════════════════════════════════
+// INÍCIO
+// ═══════════════════════════════════════════════
+function startGame(lvl){
+  G.level=lvl; G.score=0; G.wrong=[]; G.current=0; G.answered=false;
+
+  let pool=[];
+  if(lvl==='misto'){
+    pool=[...DB.facil,...DB.medio,...DB.dificil];
+    // Tag each with its level for display
+    DB.facil.forEach(q=>q._lvl='facil');
+    DB.medio.forEach(q=>q._lvl='medio');
+    DB.dificil.forEach(q=>q._lvl='dificil');
+  } else {
+    pool=[...DB[lvl]];
+    pool.forEach(q=>q._lvl=lvl);
+  }
+  pool=shuffle(pool).slice(0,Math.min(10,pool.length));
+  G.questions=pool;
+
+  // Level pill
+  const pill=document.getElementById('qLevelPill');
+  const MAP={facil:['easy','Fácil'],medio:['medium','Médio'],dificil:['hard','Difícil'],misto:['misto','Misturado']};
+  const[cls,lbl]=MAP[lvl]||['medium',lvl];
+  pill.className='q-level-pill '+cls;
+  pill.textContent=lbl;
+
+  buildLadder();
+  showScreen('screenQuiz');
+  renderQ();
+}
+
+function shuffle(a){
+  const r=[...a];
+  for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}
+  return r;
+}
+
+// ═══════════════════════════════════════════════
+// RENDERIZAR PERGUNTA
+// ═══════════════════════════════════════════════
+function renderQ(){
+  const q=G.questions[G.current];
+  const total=G.questions.length;
+  G.answered=false;
+
+  // Shuffle answer options
+  const idxs=shuffle([0,1,2,3].slice(0,q.opts.length));
+  const correctDisplay=idxs.indexOf(q.a);
+  const dispOpts=idxs.map(i=>q.opts[i]);
+  G._correctIdx=correctDisplay;
+  G._opts=dispOpts;
+
+  // Header
+  document.getElementById('qProgress').textContent=`Questão ${G.current+1} de ${total}`;
+  document.getElementById('qScore').textContent=`✓ ${G.score}`;
+
+  // Progress
+  document.getElementById('progressFill').style.width=((G.current/total)*100)+'%';
+
+  // Prize
+  const p=PRIZES[Math.min(G.current,PRIZES.length-1)];
+  document.getElementById('qPrize').textContent=fmtPrize(p.v);
+
+  // Question
+  document.getElementById('qText').textContent=q.q;
+
+  // Options
+  const letters=['A','B','C','D'];
+  const wrap=document.getElementById('qOptions');
+  wrap.innerHTML='';
+  dispOpts.forEach((txt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML=`<span class="opt-letter">${letters[i]}</span><span>${txt}</span>`;
+    btn.onclick=()=>selectOpt(i);
+    wrap.appendChild(btn);
+  });
+
+  // Hide feedback
+  const fb=document.getElementById('feedbackCard');
+  fb.classList.remove('show');
+
+  updateLadder();
+}
+
+// ═══════════════════════════════════════════════
+// SELECIONAR OPÇÃO
+// ═══════════════════════════════════════════════
+function selectOpt(idx){
+  if(G.answered)return;
+  G.answered=true;
+
+  const q=G.questions[G.current];
+  const isOk=idx===G._correctIdx;
+
+  const btns=document.querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);
+  btns[idx].classList.add(isOk?'correct':'wrong');
+  if(!isOk){
+    btns[G._correctIdx].classList.add('correct');
+    G.wrong.push({
+      q:q.q,
+      chosen:G._opts[idx],
+      correct:G._opts[G._correctIdx],
+      src:q.src
+    });
+  } else {
+    G.score++;
+    document.getElementById('qScore').textContent=`✓ ${G.score}`;
+  }
+
+  showFeedback(isOk,q);
+}
+
+// ═══════════════════════════════════════════════
+// FEEDBACK
+// ═══════════════════════════════════════════════
+function showFeedback(isOk,q){
+  const fb=document.getElementById('feedbackCard');
+  const isLast=G.current>=G.questions.length-1;
+
+  document.getElementById('fbIcon').textContent=isOk?'✅':'❌';
+  const ttl=document.getElementById('fbTitle');
+  ttl.textContent=isOk?'Correto! Muito bem!':'Não foi dessa vez...';
+  ttl.className='fb-title '+(isOk?'correct':'wrong');
+
+  const ca=document.getElementById('fbCorrectAns');
+  if(!isOk){
+    ca.textContent='Resposta correta: '+G._opts[G._correctIdx];
+    ca.style.display='block';
+  } else {
+    ca.style.display='none';
+  }
+
+  document.getElementById('fbSrc').innerHTML='<strong>📖 Onde no livro:</strong> '+q.src;
+  document.getElementById('btnNext').textContent=isLast?'Ver resultado final →':'Próxima pergunta →';
+
+  fb.classList.add('show');
+  setTimeout(()=>fb.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+}
+
+// ═══════════════════════════════════════════════
+// PRÓXIMA PERGUNTA
+// ═══════════════════════════════════════════════
+function nextQuestion(){
+  G.current++;
+  if(G.current>=G.questions.length){
+    showEnd();
+  } else {
+    renderQ();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+// ═══════════════════════════════════════════════
+// ESCADA DE PRÊMIOS
+// ═══════════════════════════════════════════════
+function buildLadder(){
+  const el=document.getElementById('prizeLadder');
+  el.innerHTML='';
+  PRIZES.forEach((p,i)=>{
+    const row=document.createElement('div');
+    row.className='p-row'+(p.safe?' safe':'');
+    row.id='prow-'+i;
+    row.innerHTML=`<span class="pn">${i+1}</span><span class="pa">${fmtPrize(p.v)}</span>${p.safe?'<span style="font-size:.6rem;color:var(--easy)">★</span>':''}`;
+    el.appendChild(row);
+  });
+}
+function updateLadder(){
+  PRIZES.forEach((_,i)=>{
+    const r=document.getElementById('prow-'+i);
+    if(!r)return;
+    r.classList.remove('current','won');
+    if(i===G.current)r.classList.add('current');
+    else if(i<G.current)r.classList.add('won');
+  });
+}
+
+// ═══════════════════════════════════════════════
+// FIM DO JOGO
+// ═══════════════════════════════════════════════
+function showEnd(){
+  const total=G.questions.length;
+  const s=G.score;
+  const pct=s/total;
+
+  const prizeVal=s>0?PRIZES[Math.min(s-1,PRIZES.length-1)].v:0;
+
+  let trophy,msg;
+  if(pct===1){
+    trophy='🏆';msg='Perfeito! Você acertou tudo! Está completamente preparado(a) para a prova.';
+  } else if(pct>=0.8){
+    trophy='🥇';msg='Excelente! Você domina o conteúdo. Revise as questões erradas abaixo e você estará perfeito(a)!';
+  } else if(pct>=0.6){
+    trophy='🥈';msg='Bom resultado! Você tem uma boa base. Vale reforçar os pontos que erraram antes da prova.';
+  } else if(pct>=0.4){
+    trophy='📚';msg='Continue estudando! Revise o guia, preste atenção nas fontes e tente novamente.';
+  } else {
+    trophy='💪';msg='Não desista! Releia o guia de estudo, especialmente as seções indicadas, e tente de novo.';
+  }
+
+  document.getElementById('endTrophy').textContent=trophy;
+  document.getElementById('endPrize').textContent=s>0?fmtPrize(prizeVal):'R$0';
+  document.getElementById('endScoreTxt').textContent=`${s} de ${total} questões corretas`;
+  document.getElementById('endMsg').textContent=msg;
+
+  // Review wrong answers
+  const rev=document.getElementById('reviewWrap');
+  if(G.wrong.length>0){
+    let html='<div class="review-hdr">📝 Questões para revisar</div>';
+    G.wrong.forEach(w=>{
+      html+=`<div class="review-item">
+        <div class="review-q">${w.q}</div>
+        <div class="review-ans">✓ ${w.correct}</div>
+        <div class="review-src">${w.src}</div>
+      </div>`;
+    });
+    rev.innerHTML=html;
+  } else {
+    rev.innerHTML='<div style="text-align:center;padding:24px 0;color:rgba(255,255,255,.35);font-size:.9rem">🎉 Você acertou tudo — nenhuma questão para revisar!</div>';
+  }
+
+  showScreen('screenEnd');
+}
+
+function restartSame(){startGame(G.level)}
+
+// Init
+showScreen('screenWelcome');
+</script>
+</body>
+</html>
